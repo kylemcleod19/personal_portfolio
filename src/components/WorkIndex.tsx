@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { useReducedMotion } from "framer-motion";
 
@@ -234,12 +234,17 @@ export default function WorkIndex({ builds }: WorkIndexProps) {
   const [sel, setSel] = useState<string | null>(null);
   const [hov, setHov] = useState<string | null>(null);
   const [cat, setCat] = useState<Cat>("All");
+  const listRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion() ?? false;
 
   const bySlug = (k: string | null) => builds.find((b) => b.slug === k) ?? null;
   const oldestFirst = [...builds].reverse();
   const choose = (k: string) => {
-    setSel(sel === k ? null : k);
+    const next = sel === k ? null : k;
+    setSel(next);
     setCat("All");
+    // Selecting a build features it at the top of the list, so bring the list into view.
+    if (next) listRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
   const capBuild = bySlug(hov ?? sel);
@@ -303,7 +308,7 @@ export default function WorkIndex({ builds }: WorkIndexProps) {
       </div>
 
       {/* Builds */}
-      <section className="max-w-6xl mx-auto px-6 pt-10 md:pt-14 pb-24 md:pb-28">
+      <section ref={listRef} className="scroll-mt-[118px] max-w-6xl mx-auto px-6 pt-10 md:pt-14 pb-24 md:pb-28">
         {cat === "All" ? (
           <div key={`all-${featured.slug}`} className="flex flex-col gap-2">
             <a

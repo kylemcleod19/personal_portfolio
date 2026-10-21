@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { useReducedMotion } from "framer-motion";
 import { NodeIcon } from "./ExperimentLoop";
@@ -13,11 +13,13 @@ export interface WritingPost {
   month: string;
   day: string;
   thread: ThreadKey;
+  sortDate: number; // epoch ms, for merging build write-ups in with posts
+  label?: string; // eyebrow shown in a single-thread list, e.g. "Build write-up"
 }
 
 interface WritingIndexProps {
   posts: WritingPost[]; // newest first
-  buildTitles: string[];
+  builds: WritingPost[]; // build case studies, listed under the building thread only
 }
 
 type Filter = ThreadKey | "all";
@@ -176,9 +178,9 @@ function PostRow({ post, showThread, index }: { post: WritingPost; showThread: b
     >
       <DateTile month={post.month} day={post.day} />
       <div className="flex flex-col gap-1.5 min-w-0">
-        {showThread && (
+        {(showThread || post.label) && (
           <span className="text-xs font-semibold uppercase tracking-widest text-accent-700">
-            {THREADS[post.thread].label}
+            {showThread ? THREADS[post.thread].label : post.label}
           </span>
         )}
         <span className="text-lg sm:text-2xl font-extrabold tracking-[-0.03em] text-gray-800 group-hover:text-accent-700 transition-colors">
@@ -191,14 +193,11 @@ function PostRow({ post, showThread, index }: { post: WritingPost; showThread: b
   );
 }
 
-function listJoin(items: string[]) {
-  if (items.length <= 1) return items.join("");
-  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-}
-
-export default function WritingIndex({ posts, buildTitles }: WritingIndexProps) {
+export default function WritingIndex({ posts, builds }: WritingIndexProps) {
   const [filter, setFilter] = useState<Filter>("all");
   const [hov, setHov] = useState<ThreadKey | null>(null);
+  const listRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion() ?? false;
 
   // ?thread=practice deep-links a filter (the homepage loop links here).
   useEffect(() => {
@@ -213,12 +212,20 @@ export default function WritingIndex({ posts, buildTitles }: WritingIndexProps) 
     else url.searchParams.set("thread", f);
     window.history.replaceState(null, "", url);
   };
-  const choose = (k: ThreadKey) => apply(filter === k ? "all" : k);
+  const choose = (k: ThreadKey) => {
+    const next = filter === k ? "all" : k;
+    apply(next);
+    if (next !== "all") listRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
 
-  const count = (f: Filter) => (f === "all" ? posts.length : posts.filter((p) => p.thread === f).length);
+  const inThread = (f: ThreadKey) =>
+    [...posts.filter((p) => p.thread === f), ...(f === "building" ? builds : [])].sort(
+      (a, b) => b.sortDate - a.sortDate,
+    );
+  const count = (f: Filter) => (f === "all" ? posts.length : inThread(f).length);
   const captionKey = hov ?? (filter !== "all" ? filter : null);
   const [featured, ...rest] = posts;
-  const filtered = filter === "all" ? [] : posts.filter((p) => p.thread === filter);
+  const filtered = filter === "all" ? [] : inThread(filter);
 
   return (
     <>
@@ -274,7 +281,7 @@ export default function WritingIndex({ posts, buildTitles }: WritingIndexProps) 
       </div>
 
       {/* Posts */}
-      <section className="max-w-6xl mx-auto px-6 pt-10 md:pt-14 pb-24 md:pb-28">
+      <section ref={listRef} className="scroll-mt-[118px] max-w-6xl mx-auto px-6 pt-10 md:pt-14 pb-24 md:pb-28">
         {filter === "all" ? (
           <div key="all" className="flex flex-col gap-2">
             {featured && (
@@ -323,18 +330,6 @@ export default function WritingIndex({ posts, buildTitles }: WritingIndexProps) 
             </div>
             {filtered.length > 0 ? (
               filtered.map((p, i) => <PostRow key={p.href} post={p} showThread={false} index={i} />)
-            ) : filter === "building" ? (
-              <div className="mt-3 p-7 rounded-xl bg-gray-50 flex flex-wrap justify-between items-center gap-6 km-in">
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-lg font-bold tracking-tight text-gray-800">No build write-ups yet.</span>
-                  <span className="text-[15px] leading-normal text-gray-600">
-                    {listJoin(buildTitles)} have case studies on the Builds page.
-                  </span>
-                </div>
-                <a href="/work" className="text-[15px] font-semibold text-accent-600 hover:text-accent-700 transition-colors">
-                  See the builds →
-                </a>
-              </div>
             ) : (
               <div className="mt-3 p-7 rounded-xl bg-gray-50 km-in">
                 <span className="text-lg font-bold tracking-tight text-gray-800">Nothing published here yet.</span>
