@@ -14,7 +14,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 
 // Homepage-only presentation for each build: list thumbnail and status label.
 const buildDisplay: Record<string, { meta: string; thumb: Thumb }> = {
-  'catch-ai': { meta: 'Live', thumb: { kind: 'screen', src: '/images/work/Catch App Home.png', alt: 'catch.ai home screen' } },
+  'fishward': { meta: 'Live', thumb: { kind: 'screen', src: '/images/work/Fishward Home.png', alt: 'Fishward home screen' } },
   'sample-erp': { meta: 'Live', thumb: { kind: 'stat', value: '8', label: 'modules' } },
   'erpforge': { meta: 'Working demo', thumb: { kind: 'cover', src: '/images/work/ERPForge - BOM.png', alt: 'ERPForge BOM screen' } },
 };

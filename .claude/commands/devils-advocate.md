@@ -317,7 +317,7 @@ Format each as a ready-to-run command:
 
 > **Priority 1:** `/content-advisor Rewrite the About section on the home page to include team leadership evidence — the current version only shows solo work. Add 1-2 sentences about leading cross-functional teams and quantified outcomes.`
 
-> **Priority 2:** `/content-advisor Add a second work entry in src/content/work/ for [project name]. Focus on: the problem, what the user personally did, measurable outcome. Use the catch-ai.mdx frontmatter schema as template.`
+> **Priority 2:** `/content-advisor Add a second work entry in src/content/work/ for [project name]. Focus on: the problem, what the user personally did, measurable outcome. Use the fishward.mdx frontmatter schema as template.`
 
 Each handoff should:
 - Name the specific file or section to change

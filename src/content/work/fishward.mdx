@@ -1,5 +1,5 @@
 ---
-title: "catch.ai"
+title: "Fishward"
 description: "A working fishing log and trip-planning app that combines traditional product workflows with voice, vision, conversational AI, maps, and live environmental data. I use it to practice directing AI development and test where AI features improve useful software."
 pubDate: 2026-03-18
 tags: ["Applied Experiment", "Working Product", "AI-Assisted Development", "Personal Software", "External Data"]
@@ -20,9 +20,9 @@ features:
   - { label: "AI trip planner", status: "done" }
   - { label: "Live conditions", status: "done" }
   - { label: "Tackle ID", status: "done" }
-cover: "/images/work/Catch App Home.png"
+cover: "/images/work/Fishward Home.png"
 showCoverOnPage: false
-liveUrl: "https://catchapp.kyle-mcleod.io"
+liveUrl: "https://fishwardai.com"
 ---
 
 import BuildTimeline from '../../components/BuildTimeline.tsx';
@@ -40,7 +40,7 @@ import BuildTimeline from '../../components/BuildTimeline.tsx';
 
 The original version of this page asked whether AI tools could produce product depth at prototype speed. That was the right question for a four-hour demo. It's not the right question anymore.
 
-catch.ai has become a real application I use every time I plan a trip: authentication, a proper data model, external integrations, a working mobile UI. The question worth asking now is what a product leader learns by building *and using* a complete personal application with AI, past the point where a demo has to hold up.
+Fishward has become a real application I use every time I plan a trip: authentication, a proper data model, external integrations, a working mobile UI. The question worth asking now is what a product leader learns by building *and using* a complete personal application with AI, past the point where a demo has to hold up.
 
 The answer so far: AI is most useful inside traditional software when it translates ambiguous human input into structured action, synthesizes multiple sources of context, or helps a user make a decision. Everything around that still depends on ordinary product work — data models, integrations, permissions, reliability. That's a different, and more useful, finding than "AI can build a demo fast."
 
@@ -48,7 +48,7 @@ The answer so far: AI is most useful inside traditional software when it transla
 
 Fishing trips generate useful information. Where I went, what the conditions were, what worked. I was tracking it across four disconnected tools: handwritten notes, Google Maps pins, manually pulled USGS stream data, and a general AI chat for pattern questions. None of it added up to a usable history or a repeatable way to plan the next trip.
 
-catch.ai brings those pieces together. It records what happened, enriches each spot and trip with environmental context, and uses that history to help decide what to do next.
+Fishward brings those pieces together. It records what happened, enriches each spot and trip with environmental context, and uses that history to help decide what to do next.
 
 ## The Core Loop: Remember → Understand → Plan
 
@@ -57,8 +57,8 @@ catch.ai brings those pieces together. It records what happened, enriches each s
 **Understand.** Saved spots connect to map pins and the right USGS or NOAA stations. Flow, gage height, tide, and forecast data sit alongside each spot's trip history, so a spot means more than a pin on a map.
 
 <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-  <img src="/images/work/Catch%20App%20Voice%20Memo.png" alt="Voice memo feature" class="w-full rounded-xl border border-gray-100" />
-  <img src="/images/work/Catch%20App%20Body%20of%20Water.png" alt="Body of water integration" class="w-full rounded-xl border border-gray-100" />
+  <img src="/images/work/Fishward%20Voice%20Memo.png" alt="Voice memo feature" class="w-full rounded-xl border border-gray-100" />
+  <img src="/images/work/Fishward%20Body%20of%20Water.png" alt="Body of water integration" class="w-full rounded-xl border border-gray-100" />
 </div>
 
 **Plan.** Start from a saved spot or describe a new trip conversationally. The app proposes grounded options, layers in conditions and forecast, generates a structured day plan, and saves it as an upcoming trip rather than leaving it in a chat window.
@@ -89,7 +89,7 @@ The pattern underneath the planner generalizes: **ambiguous intent → grounded 
   <table class="w-full text-sm text-left border-collapse">
     <thead>
       <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide">
-        <th class="px-4 py-3 font-medium">catch.ai pattern</th>
+        <th class="px-4 py-3 font-medium">Fishward pattern</th>
         <th class="px-4 py-3 font-medium">Underlying product capability</th>
       </tr>
     </thead>
@@ -122,7 +122,7 @@ The lesson isn't "add AI chat." It's: use conversation where the problem is uncl
 
 ## From Four-Hour Demo to Working Product
 
-The first version of catch.ai took roughly four hours in Lovable and proved AI tools could move fast from product direction to a working interface. That was never the interesting part. The real work came after: rebuilding the data model, adding authentication and row-level security, integrating maps and environmental APIs, designing the mobile workflow, adding voice and vision features, and turning AI output into persistent product records.
+The first version of Fishward took roughly four hours in Lovable and proved AI tools could move fast from product direction to a working interface. That was never the interesting part. The real work came after: rebuilding the data model, adding authentication and row-level security, integrating maps and environmental APIs, designing the mobile workflow, adding voice and vision features, and turning AI output into persistent product records.
 
 I still direct implementation almost entirely through AI tools. The experiment stopped being "can they generate a demo" a while ago. It's now whether I can use them to evolve a coherent product I actually rely on.
 
@@ -144,4 +144,4 @@ AI-assisted tools can help a product leader build and evolve a real application 
 
 The most valuable AI features here weren't standalone chat experiences. They worked best turning unstructured input into structured data, helping navigate an ambiguous choice, or synthesizing context into a decision, then handing the user back to a normal product workflow.
 
-catch.ai doesn't demonstrate enterprise scale or that one person can replace a software team. What it shows is a practical way to build deep enough, on something I actually use, to test real product decisions and learn implementation patterns that carry over to commercial software.
+Fishward doesn't demonstrate enterprise scale or that one person can replace a software team. What it shows is a practical way to build deep enough, on something I actually use, to test real product decisions and learn implementation patterns that carry over to commercial software.

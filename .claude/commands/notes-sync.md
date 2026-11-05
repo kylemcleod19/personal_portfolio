@@ -76,4 +76,4 @@ For each conflict the user wants to resolve, generate a specific `/content-advis
 
 Example format:
 
-> `/content-advisor Update the Thesis Test section in src/content/work/catch-ai.mdx. Current framing focuses on prototype speed. Notes say the real learning was about AI-driven feature design patterns that apply to SaaS. Reframe around that without removing the speed evidence.`
+> `/content-advisor Update the Thesis Test section in src/content/work/fishward.mdx. Current framing focuses on prototype speed. Notes say the real learning was about AI-driven feature design patterns that apply to SaaS. Reframe around that without removing the speed evidence.`

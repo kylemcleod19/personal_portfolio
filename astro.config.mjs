@@ -7,4 +7,7 @@ export default defineConfig({
   site: 'https://kyle-mcleod.io',
   output: 'static',
   integrations: [mdx(), react(), tailwind()],
+  redirects: {
+    '/work/catch-ai': '/work/fishward',
+  },
 });

@@ -1,4 +1,4 @@
-# Catch.ai (working title)
+# Fishward
 
 ## Thesis
 - Builders previously could not experience with personal-use-case app ideas due to the expense of coding
