@@ -1,10 +1,10 @@
 ---
 title: "Fishward"
-description: "A working fishing log and trip-planning app that combines traditional product workflows with voice, vision, conversational AI, maps, and live environmental data. I use it to practice directing AI development and test where AI features improve useful software."
+description: "A fishing log and trip-planning app that combines standard product workflows with voice, vision, conversational AI, maps, and live environmental data. I use it to practice directing AI development and to test where AI features make software more useful."
 pubDate: 2026-03-18
 tags: ["Applied Experiment", "Working Product", "AI-Assisted Development", "Personal Software", "External Data"]
 featured: true
-outcome: "Working personal product — actively used and developed"
+outcome: "Working personal product, in active use and development"
 role: "Product lead and AI-directed builder"
 duration: "March 2026–present"
 learningQuestion: "What can a product leader learn by building and using a complete personal application with AI?"
@@ -29,61 +29,57 @@ import BuildTimeline from '../../components/BuildTimeline.tsx';
 
 <BuildTimeline client:load milestones={[
   { phase: "Remember", description: "Trip logging, saved spots, tackle catalog, and persistent drafts built for one-handed outdoor use", stats: [], done: true },
-  { phase: "Understand", description: "Maps, USGS flow, NOAA tides, and weather woven into spot and trip history", stats: [], done: true },
+  { phase: "Understand", description: "Maps, USGS flow, NOAA tides, and weather attached to spot and trip history", stats: [], done: true },
   { phase: "Plan", description: "Conversational or guided trip planning grounded in real conditions and saved history", stats: [], done: true },
-  { phase: "Learn", description: "Using accumulated history to sharpen recommendations over time", stats: [], active: true },
+  { phase: "Learn", description: "Using saved history to improve recommendations over time", stats: [], active: true },
 ]} />
 
-[See how the planner works →](#plan-workflow)
+[See how the planner works](#plan-workflow)
 
-## The Thesis Test
+## The thesis test
 
-The original version of this page asked whether AI tools could produce product depth at prototype speed. That was the right question for a four-hour demo. It's not the right question anymore.
+This page originally asked whether AI tools could produce product depth at prototype speed, which suited a four-hour demo. Fishward is now an application I use every time I plan a trip, with authentication, a proper data model, external integrations, and a working mobile UI. The question now is what a product leader learns by building and using a complete personal application with AI after the demo stage.
 
-Fishward has become a real application I use every time I plan a trip: authentication, a proper data model, external integrations, a working mobile UI. The question worth asking now is what a product leader learns by building *and using* a complete personal application with AI, past the point where a demo has to hold up.
+My answer so far is that AI is most useful inside traditional software when it turns ambiguous input into structured action, combines several sources of context, or helps a user make a decision. Everything around those moments still depends on ordinary product work: data models, integrations, permissions, and reliability.
 
-The answer so far: AI is most useful inside traditional software when it translates ambiguous human input into structured action, synthesizes multiple sources of context, or helps a user make a decision. Everything around that still depends on ordinary product work — data models, integrations, permissions, reliability. That's a different, and more useful, finding than "AI can build a demo fast."
+## The problem
 
-## The Problem
+Fishing trips generate useful information about where I went and what worked in which conditions. I was tracking it across handwritten notes, Google Maps pins, manually pulled USGS stream data, and a general AI chat for pattern questions, and none of it added up to a usable history or a repeatable way to plan the next trip. Fishward records each trip with its environmental context and uses that history to plan the next one.
 
-Fishing trips generate useful information. Where I went, what the conditions were, what worked. I was tracking it across four disconnected tools: handwritten notes, Google Maps pins, manually pulled USGS stream data, and a general AI chat for pattern questions. None of it added up to a usable history or a repeatable way to plan the next trip.
+## The core loop
 
-Fishward brings those pieces together. It records what happened, enriches each spot and trip with environmental context, and uses that history to help decide what to do next.
+To remember trips, Fishward turns voice input into structured trip and catch records, and drafts persist through an interrupted session on the river. Catches link to spots and to species and tackle records, and past trips are edited through the same flow used to log a new one.
 
-## The Core Loop: Remember → Understand → Plan
-
-**Remember.** Voice input converted into structured trip and catch records. Persistent drafts survive an interrupted session on the river. Catches link to species, tackle, and spots, and past trips edit through the same flow used to log a new one.
-
-**Understand.** Saved spots connect to map pins and the right USGS or NOAA stations. Flow, gage height, tide, and forecast data sit alongside each spot's trip history, so a spot means more than a pin on a map.
+To understand a spot, Fishward connects it to a map pin and the matching USGS or NOAA stations, and shows flow, gage height, tide, and forecast data next to the spot's trip history.
 
 <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
   <img src="/images/work/Fishward%20Voice%20Memo.png" alt="Voice memo feature" class="w-full rounded-xl border border-gray-100" />
   <img src="/images/work/Fishward%20Body%20of%20Water.png" alt="Body of water integration" class="w-full rounded-xl border border-gray-100" />
 </div>
 
-**Plan.** Start from a saved spot or describe a new trip conversationally. The app proposes grounded options, layers in conditions and forecast, generates a structured day plan, and saves it as an upcoming trip rather than leaving it in a chat window.
+To plan, I start from a saved spot or describe a new trip in conversation. The app proposes options grounded in real place data and adds conditions and forecast, then generates a structured day plan and saves it as an upcoming trip.
 
 <div id="plan-workflow" />
 
-## Inside the Trip Planner
+## Inside the trip planner
 
-The planner isn't a chatbot bolted onto the app. It's a pattern worth more attention than the fishing use case: take an ambiguous goal, turn it into grounded options, let the user choose or refine, enrich the choice with real context, and convert the decision into a structured record the rest of the product can use.
+The planner follows a pattern that matters more than the fishing use case.
 
 {/* TODO: screenshots of the conversational and guided planning paths once available */}
 
-The flow, in both entry points:
+Both entry points follow the same flow:
 
-1. The user states intent, either by describing a trip conversationally or picking a saved spot.
-2. AI proposes candidate options grounded against real place data, not generated coordinates.
-3. The user selects, rejects, or refines the set.
-4. The app pulls in live conditions, forecast, and (for saved spots) prior history.
-5. AI assembles a structured, time-blocked plan and saves it as a real trip record.
+1. The user states intent, either by describing a trip or picking a saved spot.
+2. AI proposes candidate options, and the app checks them against real place data.
+3. The user picks from the options or refines them.
+4. The app pulls in live conditions and forecast, plus prior history for saved spots.
+5. AI assembles a time-blocked plan and saves it as a trip record.
 
-The conversational path adds a step at the front, geocoding AI-suggested place names against a maps API rather than trusting generated coordinates directly. The guided path skips straight to structured selectors since the location is already known. Either way, the conversation is one part of the workflow. Maps, verified place data, environmental APIs, and the trip system of record do the rest.
+The conversational path adds a step at the front: it asks the AI for place names and resolves them through a maps API instead of trusting generated coordinates. The guided path goes straight to structured selectors because the location is already known. In both, the conversation is one part of the workflow, and maps, verified place data, environmental APIs, and the trip records do the rest.
 
-## Why This Matters for Commercial SaaS
+## Commercial SaaS uses the same pattern
 
-The pattern underneath the planner generalizes: **ambiguous intent → grounded options → human selection → external context → structured plan → persistent record.** That shows up constantly in commercial software, just with different nouns.
+The planner's flow shows up across commercial software with different nouns.
 
 <div class="not-prose overflow-x-auto my-8 rounded-xl border border-gray-100">
   <table class="w-full text-sm text-left border-collapse">
@@ -95,53 +91,49 @@ The pattern underneath the planner generalizes: **ambiguous intent → grounded 
     </thead>
     <tbody class="text-gray-700">
       <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">User describes a trip conversationally</td>
-        <td class="px-4 py-3">Turning unstructured data into structured data</td>
+        <td class="px-4 py-3">User describes a trip in conversation</td>
+        <td class="px-4 py-3">Turning unstructured input into structured data</td>
       </tr>
       <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">AI proposes fishing spot; user confirms</td>
-        <td class="px-4 py-3">Generate good suggestions from minimal inputs and confirm with human-in-the-loop</td>
+        <td class="px-4 py-3">AI proposes a fishing spot and the user confirms</td>
+        <td class="px-4 py-3">Generating suggestions from minimal input, with a human confirming</td>
       </tr>
       <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">Combines stream flow, tide, and weather data into one view</td>
-        <td class="px-4 py-3">Contextualizing and combining data from multiple sources</td>
+        <td class="px-4 py-3">Environmental data from several sources in one view</td>
+        <td class="px-4 py-3">Combining data from multiple sources</td>
       </tr>
       <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">Plan trip takes a combination of AI and structured inputs</td>
-        <td class="px-4 py-3">Presenting thoughtful input options serving users preferring forms and AI</td>
+        <td class="px-4 py-3">Trip planning accepts conversation or structured inputs</td>
+        <td class="px-4 py-3">Offering forms and conversation so users pick the input that suits them</td>
       </tr>
       <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">AI generated trip plan gets saved as a trip record</td>
-        <td class="px-4 py-3">AI outputs are saved to structured data for easier future access and use</td>
+        <td class="px-4 py-3">The AI-generated plan is saved as a trip record</td>
+        <td class="px-4 py-3">Saving AI output as structured data the product can reuse</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-The lesson isn't "add AI chat." It's: use conversation where the problem is unclear, structured UI where the domain is known, deterministic tools to verify hard facts, and external or historical data to ground the decision. Then save the result into the product's existing workflow instead of leaving it in the chat window.
+Conversation fits where the problem is unclear, and structured UI fits where the domain is known. Deterministic tools verify hard facts, and external or historical data grounds the decision.
 
-## From Four-Hour Demo to Working Product
+## From a four-hour demo to a working product
 
-The first version of Fishward took roughly four hours in Lovable and proved AI tools could move fast from product direction to a working interface. That was never the interesting part. The real work came after: rebuilding the data model, adding authentication and row-level security, integrating maps and environmental APIs, designing the mobile workflow, adding voice and vision features, and turning AI output into persistent product records.
+The first version of Fishward took about four hours in Lovable and showed me I could get from product direction to a working interface that quickly. Most of the work came afterward: rebuilding the data model, adding authentication and row-level security, integrating maps and environmental APIs, designing the mobile workflow, adding voice and vision features, and turning AI output into persistent product records.
 
-I still direct implementation almost entirely through AI tools. The experiment stopped being "can they generate a demo" a while ago. It's now whether I can use them to evolve a coherent product I actually rely on.
+I still direct implementation almost entirely through AI tools, and the experiment now is whether I can use them to evolve a coherent product I rely on.
 
-## What's Actually Hard
+## The hard parts
 
-**External data isn't product-ready data.** USGS, NOAA, and map services use different identifiers, coverage models, and failure modes. Making that useful took linking, caching, fallbacks, and plain-language interpretation, not just an API call.
+External data needed work before the product could use it. USGS and NOAA stations don't share identifiers with each other or with the map services, and each source covers different areas and fails in different ways. Making that data useful took linking, caching, fallbacks, and plain-language interpretation on top of the API calls.
 
-**AI suggestions need deterministic grounding.** The planner never trusts generated coordinates directly. It asks AI for a precise place name and resolves the pin with real geocoding. The same discipline matters anywhere a generated answer has to map to a real customer, SKU, or address.
+AI suggestions need deterministic grounding, and the planner's geocoding step applies anywhere a generated answer has to map to a real record, such as a customer or a SKU.
 
-**Mobile platform details don't disappear.** Safari microphone permissions, safe areas, touch targets, and outdoor readability all needed direct attention. AI tooling doesn't remove platform constraints, it just moves them later.
+Mobile platform details still needed direct attention, including Safari microphone permissions, safe areas, touch targets, and outdoor readability. AI tooling pushed those problems later in the build but didn't remove them.
 
-**Security is still manual work.** Authentication, row-level security, and demo-data isolation are conventional, necessary, and occasionally in tension with legitimate AI and voice workflows.
+Security is still manual work. Authentication and row-level security are conventional, as is isolating demo data, and they sometimes conflict with legitimate AI and voice workflows.
 
-**Context has to be a system, not a prompt.** Planning quality depends on structured history, saved spots, and current conditions. Better prompts can't substitute for a coherent data model underneath them.
+Planning quality depends on saved history and current conditions, so context has to come from the data model, and better prompts can't make up for a weak one.
 
-## What This Demonstrates (So Far)
+## Results so far
 
-AI-assisted tools can help a product leader build and evolve a real application across multiple workflows, integrations, and AI modalities, not just a single demo screen.
-
-The most valuable AI features here weren't standalone chat experiences. They worked best turning unstructured input into structured data, helping navigate an ambiguous choice, or synthesizing context into a decision, then handing the user back to a normal product workflow.
-
-Fishward doesn't demonstrate enterprise scale or that one person can replace a software team. What it shows is a practical way to build deep enough, on something I actually use, to test real product decisions and learn implementation patterns that carry over to commercial software.
+AI-assisted tools let me build and keep evolving an application with multiple workflows and integrations. Fishward is built for other people to use, but it's shaped by my own trips and nobody else has vetted it yet, so it says nothing about enterprise scale or about replacing a software team. Building it deep enough to test real product decisions taught me implementation patterns that carry over to commercial software.
