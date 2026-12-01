@@ -1,6 +1,6 @@
 ---
-title: "How I AI: My Product Development Playbook"
-description: "A running list of the tools I actually use to move from idea to shipped, AI-enabled software: the core stack and everything else I keep around it."
+title: "How I AI: my product development playbook"
+description: "The tools I actually use to go from an idea to shipped, AI-enabled software, split into the core stack I use on nearly every project and the tools I use less often."
 pubDate: 2026-08-26
 tags: ["AI Development", "Workflow"]
 draft: false
@@ -9,72 +9,75 @@ thread: practice
 
 import BuildTimeline from '../../components/BuildTimeline.tsx';
 
-As a product leader, I've learned to solve real problems, not chase new tools for the sake of it. I took the same approach with AI, with one caveat: I've pushed myself to actually try new tools, even when I didn't see the exact problem they'd solve yet.
+As a product leader, I pick tools for the problem in front of me. I took the same approach with AI, except that I pushed myself to try new tools before I could see the problem they'd solve, and the stack below built up one tool at a time as I ran into specific problems.
 
-That produced a set of tools that accumulated one at a time, each one solving a specific problem I ran into along the way. Below is what that's actually turned into, split into the tools I use on nearly every project and the tools I use more selectively.
+## Deciding what stays
 
-## How I decide what stays
+Teresa Torres has described a similar approach to AI tools: use the ones that prove useful in your work rather than the ones a product person is supposed to use. My test for whether a tool earns a permanent spot is close to hers:
 
-I have heard Teresa Torres describe a similarly practical approach to AI tools: use the ones that prove useful in your work, not the ones you're supposed to be using because you're in product. That's close to how I actually decide.
-
-Before a tool earns a permanent spot, I ask:
-
-- What job am I actually using it to do?
-- Does it materially improve speed, quality, or capability, not just novelty?
+- Which job am I using it for?
+- Does it improve my output in a way that outlasts the novelty?
 - Can I inspect or validate what it produces?
-- Does it fit into the rest of my workflow, or does it live on an island?
+- Does it fit into the rest of my workflow?
 - Is the value bigger than the correction and maintenance cost it adds?
 
-Most tools fail one of the last two. They produce something I can't verify, or they solve a problem in isolation that then has to be manually reconciled with everything else I'm doing.
+Most tools fail on verification or fit. They produce something I can't check, or they solve a problem in isolation that I then have to reconcile by hand with everything else I'm doing.
 
 ## The core stack
 
-These touch nearly every project, roughly in the order I use them, from a first conversation to something running in production with AI inside it.
+These touch nearly every project. The table runs roughly in the order I use them, from a first conversation to something running in production with AI inside it.
 
 | Tool | How I use it |
 |---|---|
-| Claude & ChatGPT (chat) | Explore an idea, learn something unfamiliar, pressure-test my thinking, or talk it through in voice mode on a walk. Fast and low-friction, but not a source of truth. I validate anything that actually matters separately. |
-| Claude Projects & ChatGPT Projects | Carry context across sessions on an ongoing product, research, or writing thread, so I'm not re-explaining the problem every time. Needs regular curation or the files go stale. |
-| Obsidian | Own, portable product artifacts (PRDs, decisions, assumptions, workflow docs) as plain markdown I can hand to any chat project or coding agent without translation. |
-| Claude Code | Turn a spec into working software: frontend, backend, database, integrations, debugging, and reading an existing codebase. My primary coding agent, where most of the actual build time goes. |
-| Playwright + GitHub Actions | Run end-to-end tests on critical paths automatically as the app changes, confirming a workflow still runs correctly. Doesn't judge whether an AI output inside that workflow is any good. |
-| GitHub | Repos, version history, and connecting code to tests and deploys. Standard infrastructure, not a differentiator. |
-| Supabase | App data, auth, and permissions for fast-moving builds. A good default when I don't need a custom relational model. |
-| PostgreSQL on Railway | Custom relational data for builds that outgrow Supabase's shape. |
-| Railway | Hosts frontend and backend services plus Postgres. Takes a build from local prototype to something actually running. |
-| Claude API | Structured outputs, context-aware recommendations, and small agentic workflows inside the app itself. Claude Code builds the application; this is how AI ends up inside it. |
+| Claude & ChatGPT (chat) | Explore an idea, learn something unfamiliar, pressure-test my thinking, or talk it through in voice mode on a walk. Fast, and I validate anything that matters separately. |
+| Claude Projects & ChatGPT Projects | Carry context across sessions on an ongoing product so I'm not re-explaining the problem every time. Research and writing threads get the same treatment. The files go stale without regular curation. |
+| Obsidian | Product artifacts I own (PRDs, decisions, assumptions, workflow docs), kept as plain markdown I can hand to any chat project or coding agent without translation. |
+| Claude Code | Turn a spec into working software: frontend, backend, database, integrations, debugging, and reading an existing codebase. My primary coding agent and where most of the build time goes. |
+| Playwright + GitHub Actions | Run end-to-end tests on critical paths automatically as the app changes to confirm a workflow still runs. They can't judge whether an AI output inside that workflow is any good. |
+| GitHub | Repos and version history, connected to tests and deploys. Standard infrastructure that any team would have. |
+| Supabase | App data for fast-moving builds, with auth and permissions in the same service. My default when I don't need a custom relational model. |
+| PostgreSQL on Railway | Custom relational data for builds that outgrow Supabase. |
+| Railway | Hosts frontend and backend services with the Postgres database next to them, which moves a build from a local prototype to something running. |
+| Claude API | Context-aware recommendations and small agentic workflows inside the app itself. I also use it for structured outputs. Claude Code builds the application, and the Claude API is how AI ends up inside it. |
 
 ## Other tools
 
-These get used situationally, as a secondary option, or as something that mattered more before a core-stack tool replaced it.
+I use these situationally, and some mattered more before a core-stack tool replaced them.
 
 | Tool | How I use it |
 |---|---|
-| Codex | Secondary coding agent: a backup option alongside Claude Code, not a head-to-head comparison. |
-| Lovable | Rapid prototyping and fast UI iteration to test an AI-feature concept. Best when experimentation speed matters more than implementation control. Not where I build production systems. |
-| Cloudflare | Domains and hosting for my blog and personal site. Supporting infrastructure, not my main application platform. |
-| Custom GPTs | Packaged reusable context before Projects existed. Mostly replaced by Projects, since my context and files change over time in a way a packaged GPT doesn't handle well. |
+| Codex | Secondary coding agent I use as a backup to Claude Code. I haven't compared them head to head. |
+| Lovable | Rapid prototyping and fast UI iteration to test an AI-feature concept when experimentation speed matters more than implementation control. Production systems get built in Claude Code. |
+| Cloudflare | Domains and hosting for my blog and personal site. My apps run on Railway. |
+| Custom GPTs | Packaged reusable context before Projects existed. Projects mostly replaced them because my context and files change over time and a packaged GPT doesn't handle that well. |
 
-## In practice: Sample ERP
+## In practice: a sample ERP
 
-Here's how that stack actually played out on one project, a sample ERP for small manufacturers:
+I used this stack to build a sample ERP for small manufacturers. It isn't in production.
 
 <BuildTimeline client:load milestones={[
-  { phase: "Chat: architecture & requirements", description: "Talked through the system architecture and module list in conversation before writing anything durable.", stats: [], done: true },
-  { phase: "Reference docs → Claude Code project", description: "Turned that conversation into reference documents and loaded them into the Claude Code project as context.", stats: [], done: true },
+  { phase: "Chat: architecture and requirements", description: "Talked through the system architecture and module list in conversation before writing anything durable.", stats: [], done: true },
+  { phase: "Reference docs to Claude Code project", description: "Turned that conversation into reference documents and loaded them into the Claude Code project as context.", stats: [], done: true },
   { phase: "Claude Code + Playwright", description: "Built the ERP locally with Claude Code, testing critical paths with Playwright as it went.", stats: [], done: true },
   { phase: "Railway + Postgres", description: "Set up a Railway environment with a Postgres instance to move the build off my machine.", stats: [], done: true },
   { phase: "Claude API: BOM imports", description: "Connected the Claude API to handle BOM imports inside the running app.", stats: [], done: true },
 ]} />
 
-## What I haven't solved: evaluation
+## Evaluation is unsolved
 
-Playwright can tell me a workflow ran end to end and returned the right shape of data. It can't tell me whether an AI-generated recommendation is actually relevant, well-grounded, or better than it was before I changed a prompt. That's a different check, and I don't have a systematic way to do it yet: no Langfuse, no Braintrust, nothing like them in place.
+Playwright can tell me a workflow ran end to end and returned the right shape of data. It can't tell me whether an AI-generated recommendation is relevant, well grounded, or better than it was before I changed a prompt, and I don't have a systematic way to check that yet. I haven't set up an eval tool such as Langfuse or Braintrust.
 
-What I want to figure out: how to build a representative evaluation dataset, how to compare prompts or models against it, how to catch a quality regression before a user does, and how to weigh groundedness and relevance alongside the more familiar tradeoffs of latency and cost. This is the part of the workflow still running on judgment and spot-checking, and it's the next thing I want to fix.
+I want to work out:
 
-## A snapshot, not a stack
+- building a representative evaluation dataset
+- comparing prompts or models against it
+- catching a quality regression before a user does
+- weighing groundedness and relevance against latency and cost
 
-This isn't permanent. I expect individual tools here to change faster than the shape of the workflow underneath them does. What I'm more interested in is whether that shape, conversation to context to spec to build to test to deploy to AI-enabled product, keeps holding up as the tools change.
+This part of the workflow still runs on judgment and spot-checking, and it's the next thing I want to fix.
 
-Which AI tools have actually become part of your workflow, and which ones were impressive but didn't last?
+## Tools versus workflow
+
+I expect individual tools here to change faster than the workflow underneath them. I'm more interested in whether that workflow, from conversation to context to spec to build to test to deploy to AI-enabled product, keeps holding up as the tools change.
+
+Which AI tools have become part of your workflow, and which were impressive but didn't last?
