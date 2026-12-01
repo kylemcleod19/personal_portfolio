@@ -14,18 +14,18 @@ interface LeverageShiftProps {
  */
 export default function LeverageShift({ title }: LeverageShiftProps) {
   const oldSteps = [
-    { label: "Domain Expert", sub: "Understands the problem" },
-    { label: "Requirements Docs", sub: "Weeks of translation" },
-    { label: "Product Team", sub: "Interprets and prioritizes" },
-    { label: "Engineering Team", sub: "Builds what they understood" },
-    { label: "Iteration Cycles", sub: "Months of back-and-forth" },
-    { label: "Working Product", sub: "Finally ships" },
+    { label: "Domain expert", sub: "Understands the problem" },
+    { label: "Requirements docs", sub: "Weeks of translation" },
+    { label: "Product team", sub: "Interprets and prioritizes" },
+    { label: "Engineering team", sub: "Builds what they understood" },
+    { label: "Iteration cycles", sub: "Months of back-and-forth" },
+    { label: "Working product", sub: "Ships" },
   ];
 
   const newSteps = [
-    { label: "Domain Expert", sub: "Understands the problem" },
-    { label: "AI Dev Tools", sub: "Encodes logic directly" },
-    { label: "Working Prototype", sub: "Days, not months" },
+    { label: "Domain expert", sub: "Understands the problem" },
+    { label: "AI dev tools", sub: "Encodes logic directly" },
+    { label: "Working prototype", sub: "Built in days" },
   ];
 
   const barrierIndex = 1; // The wall sits after the first step in the old model
@@ -39,7 +39,7 @@ export default function LeverageShift({ title }: LeverageShiftProps) {
       <div className="space-y-6">
         {/* Old Model */}
         <div>
-          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Before: The Translation Gauntlet</p>
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Before: every step is a handoff</p>
           <div className="flex items-center gap-0 flex-wrap">
             {oldSteps.map((step, idx) => (
               <div key={idx} className="flex items-center">
@@ -67,7 +67,7 @@ export default function LeverageShift({ title }: LeverageShiftProps) {
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-gray-500 mt-2 italic">Each arrow is a lossy translation. Meaning degrades at every handoff.</p>
+          <p className="text-[10px] text-gray-500 mt-2 italic">Requirements lose detail at each handoff.</p>
         </div>
 
         {/* Divider */}
@@ -75,7 +75,7 @@ export default function LeverageShift({ title }: LeverageShiftProps) {
 
         {/* New Model */}
         <div>
-          <p className="text-xs font-semibold text-sky-600 uppercase tracking-wider mb-3">After: The Wall Collapses</p>
+          <p className="text-xs font-semibold text-sky-600 uppercase tracking-wider mb-3">After: no handoff</p>
           <div className="flex items-center gap-0">
             {newSteps.map((step, idx) => (
               <div key={idx} className="flex items-center">

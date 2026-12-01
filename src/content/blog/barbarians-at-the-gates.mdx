@@ -1,6 +1,6 @@
 ---
-title: "Barbarians at the Gates"
-description: "What kinds of software moats exist in an AI world? And who gets to attack them?"
+title: "Barbarians at the gate"
+description: "AI coding tools let people without engineering teams build software, the way junk bonds let firms without capital buy companies. Some software moats survive that and some only existed because software was expensive to rebuild."
 pubDate: 2026-08-19
 tags: ["AI Development", "Product Strategy"]
 draft: false
@@ -9,56 +9,48 @@ draft: false
 import BarbarianComparison from "../../components/BarbarianComparison";
 import LeverageShift from "../../components/LeverageShift";
 
-## The Barbarian's Advantage
+## The beginner's advantage
 
-During an [interview on the Y Combinator Startup Podcast](https://open.spotify.com/podcast-chapter/032tMsS7qGoi2qhCryN71f?si=1664b2ac644b461e&nd=1&dlsi=8981c818af6a46e4), Claude Code creator Boris Cherny talked about a bug he was working on. He approached it like a typical Senior Software Engineer, following good investigation and script practices to diagnose and solve the bug. He gave it to his coworker who just told Claude Code to "solve the bug". Claude Code used some of the same methods to tackle the problem and solved it while he could not.
+In an [interview on the Y Combinator Startup Podcast](https://open.spotify.com/podcast-chapter/032tMsS7qGoi2qhCryN71f?si=1664b2ac644b461e&nd=1&dlsi=8981c818af6a46e4), Claude Code creator Boris Cherny described a bug he couldn't solve after investigating it the way a senior software engineer would, with careful diagnosis and scripts. He handed it to a coworker who told Claude Code to "solve the bug", and Claude Code used some of the same methods and fixed it.
 
-He then went on to talk about the beginner's advantage. A beginner in a changing industry is not accustomed to the old ways, so they see newer ways as the path to solve most problems.
+Boris called this the beginner's advantage: someone new to a changing industry has no habits from the old way of working, so they reach for the new tools first.
 
-Before I hear Boris put a name to this advantage, I thought of it as the "barbarian approach". Coming from software development where strong coding practices were enforced and developers could explain their approaches, I felt a bit like a barbarian trying to build similar software without the tools they had in their belts.
+Before I heard Boris name it, I thought of it as the barbarian approach. I came from software teams that enforced strong coding practices and expected developers to explain their approaches, and building similar software without the tools those developers carried made me feel like a barbarian.
 
-That led me to re-explore the findings of the book "Barbarians at the Gate", telling the tale of RJR Nabisco and the degradation of the ownership moat through new financial takeover vehicles.
+That sent me back to "Barbarians at the Gate", the book about the RJR Nabisco takeover and how new financing let outsiders buy companies that size and ownership used to protect.
 
-## The Original Barbarians
+## The original barbarians
 
-In 1988, KKR bought RJR Nabisco for $25 billion. They didn't know how to run a tobacco-and-food conglomerate. They didn't need to.
+In 1988, KKR agreed to buy RJR Nabisco for about $25 billion without knowing how to run a tobacco-and-food conglomerate. A new kind of financing made the deal possible. Michael Milken's junk bond network gave firms like KKR capital structures that let about $1.5 billion in equity carry a $25 billion acquisition, buying undervalued companies with debt the companies themselves had to carry.
 
-What made the deal possible wasn't operational expertise. It was a new class of financial instrument. Michael Milken's junk bond network gave firms like KKR access to capital structures that turned $15 million in equity into multi-billion-dollar acquisitions. The leverage ratio was absurd. The playbook was simple: find an undervalued company, load it with debt, extract value.
-
-Most of those firms weren't better operators. Many failed. But enough succeeded to permanently change how corporate America thought about defensibility. The moat wasn't ownership anymore. It was whether you could actually run the business once you had it.
+Most of those firms were no better at operating than the incumbents, and many failed. Enough succeeded that owning a large company stopped protecting it, and the defense that remained was whether the owner could run the business.
 
 <BarbarianComparison
   client:load
-  title="The Parallel"
+  title="The parallel"
   rows={[
-    { dimension: "Weapon", lbo: "Junk bonds & layered debt", ai: "AI dev tools (Cursor, Claude, v0)" },
+    { dimension: "Weapon", lbo: "Junk bonds & layered debt", ai: "AI dev tools (Lovable, Cursor, Claude, v0)" },
     { dimension: "Barrier they broke", lbo: "Capital requirements", ai: "Engineering team requirements" },
-    { dimension: "Why incumbents dismissed them", lbo: "\"They can't operate\"", ai: "\"They can't ship production software\"" },
-    { dimension: "What actually mattered", lbo: "Could you run the business?", ai: "Can you sell, scale, and support it?" },
-    { dimension: "Success rate", lbo: "Most failed. Enough succeeded.", ai: "Most will fail. Enough will succeed." },
+    { dimension: "Incumbents' objection", lbo: "\"They can't operate\"", ai: "\"They can't ship production software\"" },
+    { dimension: "Deciding factor", lbo: "Could you run the business?", ai: "Can you sell, scale, and support it?" },
+    { dimension: "Success rate", lbo: "Most failed, enough succeeded", ai: "Most will fail, enough will succeed" },
   ]}
 />
 
-## The New Leverage
+## AI tools are the new leverage
 
-AI development tools (Lovable, Cursor, Claude, v0) are doing to software what junk bonds did to acquisitions. They're not making everyone a software engineer. They're giving people who understand business logic the ability to build without one.
+AI development tools do for software what junk bonds did for acquisitions: they let people who understand the business logic build without an engineering team.
 
-That distinction matters. The bottleneck in most SaaS platforms was never the individual transaction logic. It's straightforward. The complexity is in encoding thousands of business rules, edge cases, and operational workflows into code. That required teams of engineers who often didn't fully understand the domain, translating requirements from people who did.
+The individual transaction logic in most SaaS platforms is straightforward. The hard part is encoding thousands of business rules and edge cases, a job that needed teams of engineers who often didn't understand the domain translating requirements from people who did.
 
-Now the people who understand the business logic can write the rules themselves. Not all of them. Not perfectly. But enough to get 70% of the way to a working platform in days instead of months.
+The people who understand the business can now write those rules themselves. In consulting work in an operations domain I know well, I built a working prototype that got about half of the way to a full platform in days rather than months. It isn't in production, but it changes the math on whether to attempt the rest.
 
-<LeverageShift client:load title="The Translation Layer Collapses" />
+<LeverageShift client:load title="Domain experts write the rules directly" />
 
-And that changes the math on whether to attempt the other 30%.
+## Defenses that still hold
 
-## What Still Holds
+Distribution, sales teams, network effects, regulatory compliance, data moats built on years of customer activity, and DevOps at scale don't get easier because someone can prompt their way to a working prototype. Building the platform is becoming the cheap part, and everything after launch costs what it always did.
 
-Distribution. Sales teams. Network effects. Regulatory compliance. Data moats built on years of customer activity. DevOps at scale. None of these get easier because someone can prompt their way to a working prototype.
+## More attackers, cheaper attempts
 
-The barbarians of the 1980s still had to operate the companies they bought. Many couldn't. Building the platform is becoming the easy part. Running it, selling it, and scaling it still require everything they always did.
-
-## The Shift
-
-KKR didn't win every deal. They didn't need to. They changed the game by making it possible to *try*. Incumbents who had coasted on the sheer difficulty of replication suddenly had to defend on merit.
-
-AI tools won't topple every SaaS company. But they're about to increase the number of credible attackers, lower the cost of each attempt, and expose which systems were only defensible because they were expensive to rebuild.
+KKR didn't win every deal, but it made attempting one possible, and incumbents who had relied on how hard they were to copy had to defend on merit. AI tools won't topple every SaaS company. They will raise the number of credible attackers and lower the cost of each attempt, which exposes the systems that were only defensible because they were expensive to rebuild.
