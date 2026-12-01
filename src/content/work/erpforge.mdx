@@ -1,22 +1,22 @@
 ---
 title: "ERPForge"
-description: "A platform that turns a product consultant's discovery process into reusable AI skills. Testing whether custom software can be produced by a repeatable software factory instead of a one-off build."
+description: "A platform that turns a product consultant's discovery process into reusable AI skills, testing whether custom software can come out of a repeatable process instead of a one-off build."
 pubDate: 2026-04-10
 tags: ["AI Development", "Manufacturing", "Agents"]
 featured: true
-outcome: "Working demo — April 2026"
-role: "Solo Builder. Claude skills + agent workflows"
+outcome: "Working demo, April 2026"
+role: "Solo builder writing Claude skills and agent workflows"
 duration: "April 2026, ongoing"
 learningQuestion: "Can a product consultant's workflow be codified into AI skills, turning custom software delivery into a repeatable software factory?"
 primaryTools: ["Claude Code", "Claude API"]
 tools: ["Claude Code", "Claude API", "Claude Skills"]
 phases:
-  - { label: "Skill Authoring", status: "done" }
-  - { label: "Platform Builder", status: "active" }
+  - { label: "Skill authoring", status: "done" }
+  - { label: "Platform builder", status: "active" }
 features:
   - { label: "Discovery interview skill", status: "done" }
   - { label: "Spec generation", status: "active" }
-  - { label: "Interview → build → iterate loop", status: "planned" }
+  - { label: "Interview, build, iterate loop", status: "planned" }
 showCoverOnPage: false
 liveUrl: "https://erpforge.kyle-mcleod.io"
 ---
@@ -24,45 +24,34 @@ liveUrl: "https://erpforge.kyle-mcleod.io"
 import BuildTimeline from '../../components/BuildTimeline.tsx';
 
 <BuildTimeline client:load milestones={[
-  { phase: "Skill Authoring", description: "Discovery interview and BOM/product scoping skills, codified from the process used to build Sample ERP", stats: [{ value: "Live", label: "" }], done: true },
-  { phase: "Platform Builder", description: "Automate the full interview → build → iterate loop so a spec becomes a working system without manual orchestration", stats: [{ value: "In progress", label: "" }], active: true },
+  { phase: "Skill authoring", description: "Discovery interview and BOM/product scoping skills, codified from the process used to build Sample ERP", stats: [{ value: "Done", label: "" }], done: true },
+  { phase: "Platform builder", description: "Automate the loop from interview to build and iteration so a spec becomes a working system without manual orchestration", stats: [{ value: "In progress", label: "" }], active: true },
 ]} />
 
-## The Thesis Test
+## The thesis test
 
-[Sample ERP](/work/sample-erp) proved a product leader with the right process can direct AI tools to build a system that holds to real architectural discipline. But the rigor lived in *me*: the discovery questions I knew to ask, the order I asked them in, the judgment calls translating answers into architecture decisions.
+On [Sample ERP](/work/sample-erp), the rigor came from my own discovery process: knowing which questions to ask, in what order, and how to turn the answers into architecture decisions. ERPForge tests whether that judgment can be codified into reusable AI skills so that each custom system gets built faster than the one before it. If it can, the skills are the product and the ERP is their output.
 
-ERPForge is the harder question: can that judgment be codified into reusable AI skills, so the next custom system builds faster than the last, and the one after that faster still? If yes, the skills become the product. The ERP is just what they produce.
+I call the goal a software factory, meaning a repeatable process that takes a specific business's requirements in and turns out working software without a systems integrator in the middle for months. The test is whether delivery time stays flat as the number of customers grows.
 
-I think of this as trying to build a software factory: not one custom ERP, but a repeatable line that takes a specific business's requirements in one end and turns out working software on the other, without a systems integrator standing in the middle for months. A factory doesn't get slower as it makes more units. The test is whether custom software delivery can work the same way.
+## The problem
 
-## The Problem
+Custom systems built around how a specific business operates have required a systems integrator, with weeks of discovery before a proposal and a build. In my experience, discovery takes most of that time and cost. [Sample ERP](/work/sample-erp) covers why off-the-shelf ERPs fit small manufacturers poorly.
 
-Traditional ERPs exist because code was expensive. Vendors built lowest-common-denominator software for a business segment, then tried to configure it per customer. Big customers got the most features. Small ones got the base package or cobbled together Excel and point solutions.
+## The approach
 
-Custom systems, built to match how a specific business actually operates, used to require a systems integrator: weeks of discovery, a proposal, a build. The discovery process itself, knowing which questions unlock the right configuration, is where most of that time and cost goes.
+ERPForge is a platform built on Claude skills that encode a product consultant's discovery process:
 
-## The Approach
+- `/design-review` runs a 10-section structured review before any code gets written
+- discovery templates cover BOM and product scoping with 80 questions across 12 categories
+The discovery skill was first used on Sample ERP's BOM rebuild, where Claude interviewed me about product workflows and configurations and rebuilt the data model from my answers in about four hours.
 
-ERPForge is a set of Claude skills that encode a product consultant's discovery process, not a single ERP build:
+The [demo](https://erpforge.kyle-mcleod.io) runs the discovery-to-spec flow on its own. It interviews a user about their manufacturing operation and produces a structured spec and BOM configuration, making the judgment calls I made by hand on Sample ERP.
 
-- **`/design-review`** structured 10-section review before writing any code
-- **Discovery templates** 80 questions across 12 categories for BOM and product scoping
-- **`/write-docs`** auto-generates API reference, migration guides, and changelogs
+## The hard parts
 
-The BOM rebuild on Sample ERP is where this got tested first. I gave Claude context on typical BOM structures and manufacturing processes, gave it the discovery skill, and had it interview me about product workflows and configurations. It rebuilt the data model from those answers. Four hours from kickoff to a restructured, production-ready BOM system, work that would normally take a systems integrator weeks.
+Encoding a consultant's judgment takes longer than writing code. Most of the work is making knowledge that usually stays in someone's head explicit and reliable enough for Claude to apply it consistently.
 
-The demo at erpforge.kyle-mcleod.io runs that discovery-to-spec flow directly: it interviews a user about their manufacturing operation and produces a structured spec and BOM configuration, the same judgment calls I made manually on Sample ERP, run through the skill instead of through me.
+## Status so far
 
-## What's Actually Hard
-
-Encoding a consultant's judgment is slower than writing code. A good product consultant doesn't just ask questions, they know which questions unlock the right configuration, in what order, and how to translate the answer into an architecture decision. Getting explicit about knowledge that usually lives in someone's head, and reliable enough that Claude runs it consistently, is most of the actual work.
-
-The demo proves the discovery-to-spec flow works. It doesn't yet close the loop into a build. That's the next milestone: full interview, build, and iteration without manual orchestration in between.
-
-## What This Proves (So Far)
-
-The discovery skill reliably turns a structured interview into a usable spec. That's phase one, and it's live now. It's the input side of the factory: turning a business's specific requirements into something a build can run on, without me in the loop translating.
-
-Phase two is closing the loop: automating interview → build → iterate so the skill doesn't just produce a spec, it produces a working system. That's the difference between "I can build an ERP fast" and an actual software factory, where a product consultant's tooling can deliver a custom ERP to a manufacturer without the delivery time growing with each new customer. The bet is that the gap between "expert needed" and "anyone with domain knowledge can" keeps closing as the skills get better.
-
+In the demo, the discovery skill turns a structured interview into a usable spec, which covers the input side of the factory. So far I'm the only one who has run it, using my own knowledge of manufacturing operations. The next milestone automates the loop from interview to build and iteration, so the skill produces a working system instead of a spec.
