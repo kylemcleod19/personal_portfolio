@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import HeroTerminal from '../components/HeroTerminal.tsx';
@@ -91,7 +92,7 @@ const threads: LoopThread[] = [
       <div class="flex flex-col gap-6">
         <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">Product Leader · AI Builder</p>
         <h1 class="text-[40px] sm:text-5xl lg:text-[56px] leading-[1.02] font-extrabold tracking-[-0.04em] text-white text-balance">
-          The cost of building software has collapsed. <span class="text-accent-400">I’m testing what that changes.</span>
+          The cost of building software has collapsed. <span class="text-accent-400">I'm testing what that changes.</span>
         </h1>
         <p class="text-lg leading-relaxed text-gray-200 max-w-[520px] text-pretty">
           I build real software with AI tools, then write about what it shows.
@@ -101,13 +102,13 @@ const threads: LoopThread[] = [
             href="/work"
             class="bg-white text-gray-900 rounded-lg font-medium px-6 py-3 hover:bg-accent-100 transition-colors"
           >
-            Explore the builds →
+            Explore the builds <Icon name="arrow-right" className="ml-1" />
           </a>
           <a
             href="/blog"
             class="text-gray-300 font-medium hover:text-white transition-colors"
           >
-            Read what I'm learning →
+            Read what I'm learning <Icon name="arrow-right" className="ml-1" />
           </a>
         </div>
       </div>
@@ -128,10 +129,10 @@ const threads: LoopThread[] = [
       <h2 class="text-3xl font-extrabold tracking-[-0.03em] text-gray-900 mb-4">About me</h2>
       <div class="max-w-3xl">
         <p class="text-gray-700 leading-relaxed mb-4">
-          I’m a product and strategy leader with a background in manufacturing, marketplaces, decision systems, and complex operational software.
+          I'm a product and strategy leader with a background in manufacturing, marketplaces, decision systems, and complex operational software.
         </p>
         <p class="text-gray-700 leading-relaxed mb-4">
-          After leading product at MacroFab, I began building applications with AI coding tools and testing how they change the path from product idea to working software. I’ve since applied those methods to personal builds and consulting work through Kedge Capital Partners.
+          After leading product at MacroFab, I began building applications with AI coding tools and testing how they change the path from product idea to working software. I've since applied those methods to personal builds and consulting work through Kedge Capital Partners.
         </p>
         <p class="text-gray-700 leading-relaxed mb-4">
           This site is where I document the experiments, what they appear to show, and the parts that remain harder than expected.

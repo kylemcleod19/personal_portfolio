@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BuildLog from '../../components/BuildLog.astro';
 import { getCollection, getEntry } from 'astro:content';
@@ -69,7 +70,7 @@ const cardClass = 'bg-white border border-gray-100 rounded-xl';
             <span class="text-gray-500 tabular-nums" data-jump-num>{toc[0].n}</span>
             <span class="font-medium text-gray-900 truncate" data-jump-text>{toc[0].text}</span>
           </span>
-          <span class="shrink-0 text-gray-500">Jump to ▾</span>
+          <span class="shrink-0 text-gray-500">Jump to <Icon name="chevron-down" className="ml-1" /></span>
         </button>
         <nav
           id="jump-menu"
@@ -122,7 +123,7 @@ const cardClass = 'bg-white border border-gray-100 rounded-xl';
               </dl>
               {liveUrl && (
                 <div class="flex flex-col gap-2">
-                  <a href={liveUrl} target="_blank" rel="noopener noreferrer" class={demoBtnClass}>Try the demo →</a>
+                  <a href={liveUrl} target="_blank" rel="noopener noreferrer" class={demoBtnClass}>Try the demo <Icon name="arrow-right" className="ml-1" /></a>
                   {demoLogin && <p class="text-xs text-gray-500 text-center">Login: {demoLogin}</p>}
                 </div>
               )}
@@ -136,7 +137,7 @@ const cardClass = 'bg-white border border-gray-100 rounded-xl';
                   {features.map((f) => (
                     <li class="grid grid-cols-[14px_minmax(0,1fr)] gap-2">
                       <span aria-hidden="true" class={f.status === 'done' ? 'text-green-600' : 'text-accent-600'}>
-                        {f.status === 'done' ? '✓' : f.status === 'active' ? '▸' : ''}
+                        {f.status === 'done' ? <Icon name="check" /> : f.status === 'active' ? <Icon name="chevron-right" /> : ''}
                       </span>
                       <span class="flex flex-col">
                         <span class="flex items-center gap-2 flex-wrap">
@@ -182,7 +183,7 @@ const cardClass = 'bg-white border border-gray-100 rounded-xl';
                         </span>
                       )}
                     </div>
-                    <a href={liveUrl} target="_blank" rel="noopener noreferrer" class={demoBtnClass}>Try the demo →</a>
+                    <a href={liveUrl} target="_blank" rel="noopener noreferrer" class={demoBtnClass}>Try the demo <Icon name="arrow-right" className="ml-1" /></a>
                     {demoLogin && <p class="text-xs text-gray-500 text-center">Login: {demoLogin}</p>}
                   </div>
                 )}
@@ -194,7 +195,7 @@ const cardClass = 'bg-white border border-gray-100 rounded-xl';
         <!-- Main -->
         <article style="flex: 999 1 560px; min-width: 0;">
           <div class="max-w-[760px]">
-            <a href="/work" class="back-link">← All builds</a>
+            <a href="/work" class="back-link"><Icon name="arrow-left" className="mr-1" />All builds</a>
             <h1 class="text-[36px] min-[900px]:text-[48px] leading-[1.1] font-bold tracking-tight text-gray-900 mb-4">{title}</h1>
             <p class="text-[17px] min-[900px]:text-[20px] leading-[1.4] text-gray-600">{description}</p>
 
@@ -254,7 +255,7 @@ const cardClass = 'bg-white border border-gray-100 rounded-xl';
                 </dl>
                 {liveUrl && (
                   <div class="flex flex-col gap-2">
-                    <a href={liveUrl} target="_blank" rel="noopener noreferrer" class={`${demoBtnClass} min-h-[44px] flex items-center justify-center`}>Try the demo →</a>
+                    <a href={liveUrl} target="_blank" rel="noopener noreferrer" class={`${demoBtnClass} min-h-[44px] flex items-center justify-center`}>Try the demo <Icon name="arrow-right" className="ml-1" /></a>
                     {demoLogin && <p class="text-xs text-gray-500 text-center">Login: {demoLogin}</p>}
                   </div>
                 )}
@@ -266,7 +267,7 @@ const cardClass = 'bg-white border border-gray-100 rounded-xl';
                     {features.map((f) => (
                       <li class="grid grid-cols-[14px_minmax(0,1fr)] gap-2">
                         <span aria-hidden="true" class={f.status === 'done' ? 'text-green-600' : 'text-accent-600'}>
-                          {f.status === 'done' ? '✓' : f.status === 'active' ? '▸' : ''}
+                          {f.status === 'done' ? <Icon name="check" /> : f.status === 'active' ? <Icon name="chevron-right" /> : ''}
                         </span>
                         <span class="flex flex-col">
                           <span class="flex items-center gap-2 flex-wrap">
@@ -315,7 +316,7 @@ const cardClass = 'bg-white border border-gray-100 rounded-xl';
             rel="noopener noreferrer"
             class="shrink-0 min-h-[44px] inline-flex items-center px-5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-800 transition-colors"
           >
-            Try the demo →
+            Try the demo <Icon name="arrow-right" className="ml-1" />
           </a>
         </div>
       </div>

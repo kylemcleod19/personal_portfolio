@@ -1,4 +1,5 @@
 "use client";
+import Icon from "./Icon";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -60,7 +61,7 @@ export default function CompanyLogos() {
                 active === company.name ? "text-gray-900" : "text-gray-500"
               }`}
             >
-              {active === company.name ? "−" : "+"}
+              <Icon name={active === company.name ? "minus" : "plus"} />
             </span>
           </button>
           <AnimatePresence>

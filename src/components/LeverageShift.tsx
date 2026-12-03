@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { motion } from "framer-motion";
 
 interface LeverageShiftProps {
@@ -61,7 +62,7 @@ export default function LeverageShift({ title }: LeverageShiftProps) {
                       </div>
                     </div>
                   ) : (
-                    <span className="px-1 text-gray-300 text-sm flex-shrink-0">→</span>
+                    <span className="px-1 text-gray-300 text-sm flex-shrink-0"><Icon name="arrow-right" /></span>
                   )
                 )}
               </div>
@@ -98,7 +99,7 @@ export default function LeverageShift({ title }: LeverageShiftProps) {
                   }`}>{step.sub}</p>
                 </motion.div>
                 {idx < newSteps.length - 1 && (
-                  <span className="px-2 text-sky-400 text-sm flex-shrink-0">→</span>
+                  <span className="px-2 text-sky-400 text-sm flex-shrink-0"><Icon name="arrow-right" /></span>
                 )}
               </div>
             ))}

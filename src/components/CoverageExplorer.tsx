@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   COMPANIES,
@@ -524,7 +525,7 @@ function NeedsTable({ highlight, onHover }: { highlight: string | null; onHover:
               background: `linear-gradient(90deg, ${NEED_HUE}14, ${NEED_HUE}4d 60%, ${NEED_HUE} 62%)`,
             }}
           />
-          Shop need, low → high
+          Shop need, low <Icon name="arrow-right" /> high
         </span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
           <span
@@ -535,7 +536,7 @@ function NeedsTable({ highlight, onHover }: { highlight: string | null; onHover:
               background: `linear-gradient(90deg, ${COV_HUE}14, ${COV_HUE}4d 60%, ${COV_HUE} 62%)`,
             }}
           />
-          Product coverage, low → high
+          Product coverage, low <Icon name="arrow-right" /> high
         </span>
       </div>
     </div>

@@ -1,0 +1,50 @@
+---
+title: "Learnings from Austin Tech Week"
+description: "Lessons from hardware vibecoders, software factory builders, VCs, and AI model innovators"
+pubDate: 2026-11-09
+tags: ["AI Development", "Product Strategy"]
+draft: false
+thread: signals
+---
+
+## Takeaways
+
+1. Get around people who are building cool stuff. It will energize you.
+2. AI coding makes it easier for everyone to build. That means more competition, and your product must be better than the competition's to keep customers.
+
+## Sessions
+
+### Vibecoding hardware
+
+Vibecoding Hardware: Let's Build a Face Recognition Camera was such a fun session. Phil Greenwald, Executive Director of the University of Austin's Innovation Labs, showed us that you can build a facial recognition camera in 45 minutes. He took out-of-the-box components (a Raspberry Pi and a camera), linked them together, installed Claude, and had Claude build a working facial recognition app. It identified faces in a live feed, showed the person's name if their face had been labeled, and asked for a name if not.
+
+I didn't go build something right away, but the session lowered my perceived bar to entry for prototyping hardware ventures.
+
+### AI-native product playbook
+
+The AI-Native Product Playbook for Growth-Stage Companies workshop was led by Ilmo Lounasmaa and Luke Otwell of Softlandia, with guest Varun Kerof, Fractional CPO at Spin. I attended to learn how product work is changing at companies fully embracing AI development. The concepts that stood out:
+
+1. Product and development loops should be tightly connected. Product ideas and decisions should stay in sync with technical implementation and evaluation instead of waiting for milestones like a finished PRD or a release.
+2. Companies are building software factories that give more of the process to AI and keep humans in the loop where needed. These factories use AI skills and agents to make the product and development loops largely autonomous, so fewer people are needed to find product bets and build the software to test them.
+3. Attention is the new bottleneck. The bottleneck used to be how much code a team could build. Now almost anything can be built, so the bottlenecks are how much attention a team can dedicate to prioritizing what to build and how much attention users will give to adopting the features it releases. Softlandia wrote this up in [Attention is the new bottleneck](https://softlandia.com/articles/attention-is-the-new-bottleneck).
+
+The software factory tips and tricks were the most useful part for me. I have been using the grill-me skill since the session to make sure my product thoughts get fully fleshed out and translated into clear instructions for my coding agents.
+
+### Funding trends VC panel
+
+Aaron Perman of S3 Ventures moderated Startup Funding Trends in Texas & Nationwide, with panelists Prerna Sharma (Antler), Asanka Jayasuriya (8VC) and Samantha Lewis (Mercury Fund).
+
+When a VC says they measure revenue per employee as a key metric for funding, you pay attention. When they say some funded startups are hitting seven figures of revenue per employee, you wonder how it's possible.
+
+The panel put some color on thoughts I already had. Nobody is surprised AI is getting investment, but a few insights caught my attention:
+
+1. Fewer companies are getting VC dollars, and those rounds are much larger.
+2. Hard tech companies are doing more with less and de-risking milestones.
+3. AI has made it easier to get and serve customers but harder to keep them. Customers want deep problem solving and will churn if you don't solve their edge cases. I wrote about this pressure in [The case for hyper-verticalized SaaS](/blog/hyper-verticalized-saas).
+4. Mercury Fund is focusing on verticalized AI.
+
+### Why Partly built its own model
+
+I came to When Frontier Models Aren't Enough: Why Partly Built Its Own because I was interested in Partly. CEO Levi Fawcett echoed a point I heard in other sessions: when anyone can build, your product has to be great. For Partly, great meant an AI that could reason intelligently about automotive repairs and the parts needed to complete them.
+
+Partly found that off-the-shelf, pre-trained frontier models could not perform at the level of the models Partly trained itself. Using its domain knowledge, Partly built a better model, scaled its costs more efficiently and delivered better results to customers, including a 40x speed improvement over frontier models.

@@ -1,4 +1,5 @@
 "use client";
+import Icon from "./Icon";
 import { useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -228,7 +229,7 @@ function BuildRow({ b, index }: { b: WorkBuild; index: number }) {
       </div>
       <span className="hidden sm:flex items-center gap-2 text-[13px] font-semibold text-gray-700 whitespace-nowrap">
         <StatusDot live={b.live} />
-        {b.status} <span className="text-gray-400 group-hover:text-accent-600 transition-colors">→</span>
+        {b.status} <span className="text-gray-400 group-hover:text-accent-600 transition-colors"><Icon name="arrow-right" /></span>
       </span>
     </a>
   );
@@ -339,7 +340,7 @@ export default function WorkIndex({ builds, lead }: WorkIndexProps) {
                   </span>
                   <span className="font-mono text-xs text-gray-600">{featured.tools}</span>
                 </div>
-                <span className="text-[15px] font-semibold text-accent-600">Read the case study →</span>
+                <span className="text-[15px] font-semibold text-accent-600">Read the case study <Icon name="arrow-right" className="ml-1" /></span>
               </div>
             </a>
             {rest.length > 0 && (

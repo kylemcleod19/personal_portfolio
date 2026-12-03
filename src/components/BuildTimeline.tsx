@@ -1,4 +1,5 @@
 "use client";
+import Icon from "./Icon";
 import { motion } from "framer-motion";
 
 interface Milestone {
@@ -35,7 +36,7 @@ export default function BuildTimeline({ milestones }: BuildTimelineProps) {
       <div className="flex items-center gap-3">
         {(milestone.active || milestone.done) && (
         <span className={milestone.active ? "terminal-icon-active" : "terminal-icon-done"}>
-          {milestone.active ? "▸" : "✓"}
+          <Icon name={milestone.active ? "chevron-right" : "check"} />
         </span>
         )}
         {!milestone.active && !milestone.done && (
@@ -73,7 +74,7 @@ export default function BuildTimeline({ milestones }: BuildTimelineProps) {
           />
         )}
 
-        {milestone.href && <span aria-hidden="true" className="text-accent-600">→</span>}
+        {milestone.href && <Icon name="arrow-right" className="text-accent-600" />}
       </div>
 
       {/* Description */}

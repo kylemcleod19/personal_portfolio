@@ -1,9 +1,67 @@
 ---
-title: "Becoming a Better AI Designer"
-description: "A running list of the tools I actually use to move from idea to shipped, AI-enabled software: the core stack and everything else I keep around it."
-pubDate: 2026-08-26
+title: "How I use Claude Design now"
+description: "Claude kept giving me boilerplate layouts until a Claude community design panel pointed me to Mobbin. Here is how I use it to give Claude the design references I couldn't put into words."
+pubDate: 2026-10-10
 tags: ["AI Design", "Workflow"]
-draft: true
+draft: false
 thread: practice
 ---
 
+I have mostly been forced into UI design. On teams with no designer, I was the one designing the workflows and screens. I'm decent at it, and along the way I learned mobile-first design, information hierarchy, how to use whitespace, and how to design for multiple screen types.
+
+Launching my own portfolio site took me away from checkout workflows, mobile quote forms, ERP screens and SEO pages and into something new: a professional site. I had an idea of what I wanted to communicate, but when I went to Claude Code and Claude Design for help presenting it, I got boilerplate sites that looked closer to AI slop than to a thoughtful site representing the ideas I was exploring.
+
+<figure className="my-8">
+  <img src="/images/blog/old%20homepage%20-%20cards.png" alt="Old homepage section with two project cards listing tools, an exploring question and result chips" className="w-full rounded-lg border border-gray-200" />
+  <figcaption className="mt-2 text-sm text-gray-500">The old homepage: boilerplate cards.</figcaption>
+</figure>
+
+## Asking the panel
+
+So when the Claude community hosted a design-focused session on September 14, I was glad to attend. The panelists were building thoughtful websites and graphics, and I found their designs interesting but a bit overwhelming. I asked them a practical question: "How does someone get past the designs from Claude and into something more interactive without knowing what to tell Claude?"
+
+The answer was one I had heard before, "steal from others," but it came with a new tool: Mobbin.
+
+## Using Mobbin
+
+Mobbin gathers designs from all over the web (blogs, mobile apps, home pages, SEO pages, workflows) and categorizes them so you can search them and save the ones you want. I know which designs I like, but I don't have the vocabulary to categorize and name them. Mobbin gives me a way to push Claude past boilerplate design anyway.
+
+I use it in two ways. In the Mobbin app, filters help me find the elements and site type I'm looking for, so I can focus on homepages for websites or interactive maps for web applications when I search for inspiration.
+
+I also use Mobbin through its MCP server. Claude Design can pull designs from Mobbin while it creates mockups, so I don't need the design language to describe what works for me on a screen. Mobbin passes that to Claude, and I get a design tailored to my site.
+
+<figure className="my-8">
+  <img src="/images/blog/new%20home%20page%20-%20work.png" alt="New homepage loop graphic connecting practice, industry signals and builds, next to a list of builds" className="w-full rounded-lg border border-gray-200" />
+  <figcaption className="mt-2 text-sm text-gray-500">The new homepage, designed with Mobbin references.</figcaption>
+</figure>
+
+## Other advice from the panel
+
+Keep each design change as small as possible. Use a design system to govern the general site rules, and keep it maintained as you iterate. Use comments to point Claude at exactly what is wrong with an element, then iterate quickly with small tweaks.
+
+## Results
+
+- September 2026: I redesigned my site layout with Claude Code and Mobbin, moving from cards to an interactive loop graphic that highlights how my blog posts and my builds connect.
+
+<div className="my-8 grid gap-6 sm:grid-cols-2">
+  <figure className="m-0">
+    <img src="/images/blog/old%20homepage%20-%20cards.png" alt="Old homepage section with two project cards listing tools, an exploring question and result chips" className="w-full rounded-lg border border-gray-200" />
+    <figcaption className="mt-2 text-sm text-gray-500">Homepage before</figcaption>
+  </figure>
+  <figure className="m-0">
+    <img src="/images/blog/new%20home%20page%20-%20work.png" alt="New homepage loop graphic connecting practice, industry signals and builds, next to a list of builds" className="w-full rounded-lg border border-gray-200" />
+    <figcaption className="mt-2 text-sm text-gray-500">Homepage after</figcaption>
+  </figure>
+  <figure className="m-0">
+    <img src="/images/blog/old%20site%20-%20work.png" alt="Old work page with a row of tag filters above project cards" className="w-full rounded-lg border border-gray-200" />
+    <figcaption className="mt-2 text-sm text-gray-500">Work page before</figcaption>
+  </figure>
+  <figure className="m-0">
+    <img src="/images/blog/new%20site%20-%20hero%20selector.png" alt="New builds page hero with three numbered builds plotted along a complexity axis" className="w-full rounded-lg border border-gray-200" />
+    <figcaption className="mt-2 text-sm text-gray-500">Builds page after</figcaption>
+  </figure>
+</div>
+
+- November 2026: I used Mobbin to design the interactive map layer for [Fishward](/work/fishward), my fishing app. The map layer is complex and central to the app. Strava was a key source of inspiration because its map interactions overlap with trip planning and logging.
+
+<img src="/images/work/fishward_tide%20view.png" alt="Fishward bay map of the Lower Laguna Madre with wind arrows, depth shading, numbered fishing spots and a tide and wind chart" className="mx-auto w-full max-w-xs" />

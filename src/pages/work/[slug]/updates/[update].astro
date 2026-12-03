@@ -1,4 +1,5 @@
 ---
+import Icon from '../../../../components/Icon';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
@@ -21,7 +22,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
 <BaseLayout title={`${title} | ${build?.data.title ?? entry.data.build}`} description={description}>
   <article class="max-w-2xl mx-auto px-6 pt-16 pb-24">
     <a href={`${buildHref}#build-log`} class="back-link">
-      ← {build?.data.title ?? 'Build'} log
+      <Icon name="arrow-left" className="mr-1" />{build?.data.title ?? 'Build'} log
     </a>
 
     <header class="mb-10">

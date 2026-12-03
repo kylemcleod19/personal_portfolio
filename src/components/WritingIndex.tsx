@@ -1,4 +1,5 @@
 "use client";
+import Icon from "./Icon";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -188,7 +189,7 @@ function PostRow({ post, showThread, index }: { post: WritingPost; showThread: b
         </span>
         <span className="text-[15px] sm:text-base leading-relaxed text-gray-600 text-pretty">{post.description}</span>
       </div>
-      <span className="hidden sm:block text-lg text-gray-400 group-hover:text-accent-600 transition-colors">→</span>
+      <span className="hidden sm:block text-lg text-gray-400 group-hover:text-accent-600 transition-colors"><Icon name="arrow-right" /></span>
     </a>
   );
 }
@@ -308,7 +309,7 @@ export default function WritingIndex({ posts, builds }: WritingIndexProps) {
                     {featured.title}
                   </h2>
                   <p className="text-lg leading-relaxed text-gray-700 text-pretty">{featured.description}</p>
-                  <span className="text-[15px] font-semibold text-accent-600">Read →</span>
+                  <span className="text-[15px] font-semibold text-accent-600">Read <Icon name="arrow-right" /></span>
                 </div>
               </a>
             )}

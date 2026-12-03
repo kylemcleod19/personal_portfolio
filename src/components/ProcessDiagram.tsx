@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -71,7 +72,7 @@ export default function ProcessDiagram({ steps, title }: Props) {
             </div>
             {/* Connector arrow (not after last step) */}
             {idx < steps.length - 1 && (
-              <div className="px-2 text-gray-300 text-lg flex-shrink-0">→</div>
+              <div className="px-2 text-gray-300 text-lg flex-shrink-0"><Icon name="arrow-right" /></div>
             )}
           </div>
         ))}

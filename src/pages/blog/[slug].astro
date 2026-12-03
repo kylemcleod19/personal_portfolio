@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon';
 import { getCollection, getEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -19,7 +20,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
 <BaseLayout title={title} description={description}>
   <article class="max-w-2xl mx-auto px-6 pt-16 pb-24">
     <a href="/blog" class="back-link">
-      ← All posts
+      <Icon name="arrow-left" /> All posts
     </a>
 
     <header class="mb-10">

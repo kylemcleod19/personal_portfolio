@@ -1,4 +1,5 @@
 "use client";
+import Icon from "./Icon";
 import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -342,9 +343,9 @@ function ThreadList({ thread, compact }: { thread: LoopThread; compact?: boolean
                 {item.title}
               </span>
               <span className="text-sm leading-normal text-gray-600 text-pretty">{item.blurb}</span>
-              {compact && <span className="text-[13px] text-gray-500">{item.meta} →</span>}
+              {compact && <span className="text-[13px] text-gray-500">{item.meta} <Icon name="arrow-right" className="ml-1" /></span>}
             </div>
-            {!compact && <span className="text-[13px] text-gray-600 whitespace-nowrap">{item.meta} →</span>}
+            {!compact && <span className="text-[13px] text-gray-600 whitespace-nowrap">{item.meta} <Icon name="arrow-right" className="ml-1" /></span>}
           </a>
         ))
       )}
@@ -354,7 +355,7 @@ function ThreadList({ thread, compact }: { thread: LoopThread; compact?: boolean
         className="pt-4 text-[15px] font-semibold text-accent-600 hover:text-accent-700 transition-colors km-in"
         style={delay(thread.items.length)}
       >
-        {thread.allLabel} →
+        {thread.allLabel} <Icon name="arrow-right" className="ml-1" />
       </a>
     </div>
   );

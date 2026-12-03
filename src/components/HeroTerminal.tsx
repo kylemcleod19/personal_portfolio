@@ -1,11 +1,12 @@
 "use client";
+import Icon from "./Icon";
 import { motion } from "framer-motion";
 
 const lines = [
-  { icon: "✓", text: "Led product at MacroFab", accent: false },
-  { icon: "✓", text: "Shipped AI features", accent: false },
-  { icon: "✓", text: "Built products with AI tools", accent: false },
-  { icon: "▸", text: "Testing what changes", accent: true },
+  { icon: "check" as const, text: "Led product at MacroFab", accent: false },
+  { icon: "check" as const, text: "Shipped AI features", accent: false },
+  { icon: "check" as const, text: "Built products with AI tools", accent: false },
+  { icon: "chevron-right" as const, text: "Testing what changes", accent: true },
 ];
 
 export default function HeroTerminal() {
@@ -35,7 +36,7 @@ export default function HeroTerminal() {
                   : "terminal-icon-done"
               }
             >
-              {line.icon}
+              <Icon name={line.icon} />
             </span>
             <span
               className={
