@@ -1,0 +1,23 @@
+---
+title: "BOM rebuild via discovery"
+description: "Claude interviewed me about BOM workflows and rebuilt the data model from my answers in about four hours."
+build: sample-erp
+summary: "Claude interviewed me on BOM workflows, then rebuilt the data model"
+pubDate: 2026-03-02
+dateLabel: "March 2026"
+status: done
+---
+
+## The discovery interview
+
+The BOM rebuild tested architecture discipline hardest. I gave Claude context on manufacturing BOM structures and had it interview me about real workflows and BOM configuration, and it then rebuilt the data model against my answers. Multi-level BOMs with revisions and alternate components break under a "just make it work" approach.
+
+## The result
+
+The rebuild took about four hours from kickoff to a restructured BOM system. It supports recursive multi-level BOMs with revision control and alternate components. CSV imports auto-detect columns, and cost rolls up depth-first through the full tree.
+
+<div class="not-prose my-8">
+  <img src="/images/work/ERPForge%20-%20BOM.png" alt="Sample ERP BOM management screen" class="w-full rounded-xl border border-gray-100" />
+</div>
+
+The interview approach became the first skill in [ERPForge](/work/erpforge).

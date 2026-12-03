@@ -1,6 +1,7 @@
 ---
 // Linked build log for a case study, fed from the `updates` collection, oldest to newest.
-// Renders inside a case study (MDX or the page template); the newest update is the active row.
+// Renders inside a case study (MDX or the page template). The newest update is the active row
+// unless an update sets `status`.
 import BuildTimeline from './BuildTimeline.tsx';
 import { getCollection } from 'astro:content';
 
@@ -15,14 +16,14 @@ const updates = (await getCollection('updates', (u) => u.data.build === build))
 
 const short = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const milestones = updates.map((u, i) => {
-  const newest = i === updates.length - 1;
+  const active = u.data.status ? u.data.status === 'active' : i === updates.length - 1;
   return {
     phase: u.data.title,
     description: u.data.summary ?? u.data.description,
     stats: [{ value: short(u.data.pubDate) }],
     href: `/work/${build}/updates/${u.slug.split('/').pop()}`,
-    active: newest,
-    done: !newest,
+    active,
+    done: !active,
   };
 });
 ---

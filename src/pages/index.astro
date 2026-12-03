@@ -19,9 +19,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 // Homepage-only presentation for each build: list thumbnail and status label.
 // A build with useDescription shows its description as the blurb instead of its learning question.
 const buildDisplay: Record<string, { meta: string; thumb: Thumb; useDescription?: boolean }> = {
-  'fishward': { meta: 'Closest to production', useDescription: true, thumb: { kind: 'screen', src: '/images/work/Fishward Home.png', alt: 'Fishward home screen' } },
-  'sample-erp': { meta: 'Live', thumb: { kind: 'stat', value: '8', label: 'modules' } },
-  'erpforge': { meta: 'Working demo', thumb: { kind: 'cover', src: '/images/work/ERPForge - BOM.png', alt: 'ERPForge BOM screen' } },
+  'fishward': { meta: 'Alpha', useDescription: true, thumb: { kind: 'screen', src: '/images/work/fishward hero.png', alt: 'Fishward bay map with tide and wind layers' } },
+  'sample-erp': { meta: 'Demo', thumb: { kind: 'cover', src: '/images/work/sample ERP hero.png', alt: 'Sample ERP screen' } },
+  'erpforge': { meta: 'Demo', thumb: { kind: 'cover', src: '/images/work/ERPForge Hero.png', alt: 'ERPForge discovery interview' } },
 };
 
 const monthYear = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });

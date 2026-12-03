@@ -34,17 +34,16 @@ const C = {
   a500: "#0ea5e9",
 };
 
-const CATS = ["All", "Live", "Manufacturing", "Consumer app", "Agents"] as const;
+const CATS = ["All", "Manufacturing", "Consumer app", "Agents"] as const;
 type Cat = (typeof CATS)[number];
 
 const CTX: Record<Exclude<Cat, "All">, string> = {
-  Live: "Running and in use today.",
   Manufacturing: "ERP software for manufacturers, where the domain is the hard part.",
   "Consumer app": "Apps for individual users, shaped first by my own use.",
   Agents: "Skills and agent workflows that run a process, not just a prompt.",
 };
 
-const match = (b: WorkBuild, c: Cat) => c === "All" || (c === "Live" ? b.live : b.cats.includes(c));
+const match = (b: WorkBuild, c: Cat) => c === "All" || b.cats.includes(c);
 
 // Scope graphic geometry (480 x 330), from the Work Index v2 design. Nodes grow with build scope.
 const NODES = [
@@ -71,8 +70,8 @@ function ScopeGraphic({
   const lit = (i: number) => [sel, hov].some((x) => x === builds[i].slug || x === builds[i + 1].slug);
 
   return (
-    <div className="relative w-[480px] h-[330px]">
-      <svg width={480} height={330} viewBox="0 0 480 330" className="absolute inset-0" aria-hidden="true">
+    <div className="relative w-[480px] h-[350px]">
+      <svg width={480} height={350} viewBox="0 0 480 350" className="absolute inset-0" aria-hidden="true">
         <defs>
           <marker id="wmOn" viewBox="0 0 10 10" refX={9} refY={5} markerWidth={6} markerHeight={6} orient="auto">
             <path d="M0 0L10 5L0 10z" fill={C.a400} />
@@ -95,10 +94,10 @@ function ScopeGraphic({
             />
           );
         })}
-        <path d="M24 318L456 318" fill="none" strokeWidth={1} stroke="#1f2937" markerEnd="url(#wmOff)" />
+        <path d="M24 338L456 338" fill="none" strokeWidth={1} stroke="#1f2937" markerEnd="url(#wmOff)" />
       </svg>
-      <span className="absolute right-6 top-[296px] text-xs font-semibold uppercase tracking-widest text-gray-600">
-        Scope of the question
+      <span className="absolute right-6 top-[316px] text-xs font-semibold uppercase tracking-widest text-gray-600">
+        Complexity
       </span>
 
       {!sel && !reduce && (
@@ -166,6 +165,10 @@ function ScopeGraphic({
                 {b.title}
               </span>
               <span className="text-xs text-gray-400">{b.scope}</span>
+              <span className="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-gray-300">
+                <StatusDot live={b.live} />
+                {b.status}
+              </span>
             </span>
           </button>
         );
@@ -212,7 +215,7 @@ function BuildRow({ b, index }: { b: WorkBuild; index: number }) {
       <Thumb b={b} />
       <div className="flex flex-col gap-1.5 min-w-0">
         <span className="text-xs font-semibold uppercase tracking-widest text-accent-700">
-          Build {b.n} · {b.scope} · {b.date}
+          Build {b.n} · {b.date}
         </span>
         <span className="text-lg sm:text-2xl font-extrabold tracking-[-0.03em] text-gray-800 group-hover:text-accent-700 transition-colors">
           {b.title}
@@ -253,7 +256,6 @@ export default function WorkIndex({ builds, lead }: WorkIndexProps) {
   const featured = bySlug(sel) ?? leadBuild ?? builds[0];
   const rest = builds.filter((b) => b !== featured);
   const catItems = builds.filter((b) => match(b, cat));
-  const liveCount = builds.filter((b) => b.live).length;
 
   return (
     <>
@@ -263,14 +265,14 @@ export default function WorkIndex({ builds, lead }: WorkIndexProps) {
           <div className="flex flex-col gap-5">
             <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">Builds</p>
             <h1 className="text-[40px] sm:text-5xl lg:text-[56px] leading-[1.04] font-extrabold tracking-[-0.04em] text-white text-balance">
-              From one app to a <span className="text-accent-400">software factory.</span>
+              What changes when building software <span className="text-accent-400">gets cheap?</span>
             </h1>
             <p className="text-lg leading-relaxed text-gray-200 max-w-[540px] text-pretty">
-              Each build asks a bigger version of the same question: what changes when building software gets cheap?
+              Each build asks the same question in a different product space
             </p>
             <div className="hidden lg:flex h-[100px] max-w-[540px] flex-col gap-1" aria-live="polite">
               <span className="text-xs font-semibold uppercase tracking-widest text-accent-400">
-                {capBuild ? `Build ${capBuild.n} · ${capBuild.title}` : `${builds.length} builds · ${liveCount} live`}
+                {capBuild ? `Build ${capBuild.n} · ${capBuild.title}` : `${builds.length} builds`}
               </span>
               <span className="text-[15px] leading-relaxed text-accent-200 text-pretty">
                 {capBuild ? capBuild.question : "Pick a build to see the question it tests."}
@@ -321,7 +323,7 @@ export default function WorkIndex({ builds, lead }: WorkIndexProps) {
               <div className="flex flex-col gap-3.5 max-w-[600px]">
                 <span className="text-xs font-semibold uppercase tracking-widest text-accent-700">
                   {sel
-                    ? `Build ${featured.n} · ${featured.scope}`
+                    ? `Build ${featured.n} · ${featured.date}`
                     : leadBuild && lead
                       ? `${lead.label} · ${featured.date}`
                       : `Latest · ${featured.date}`}

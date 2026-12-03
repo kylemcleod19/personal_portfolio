@@ -153,6 +153,10 @@
         "heroText": {
           "type": "string"
         },
+        "heroWide": {
+          "type": "boolean",
+          "default": false
+        },
         "heroFacts": {
           "type": "array",
           "items": {

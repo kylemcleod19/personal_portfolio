@@ -1,13 +1,13 @@
 ---
 title: "Sample ERP"
-description: "A manufacturing ERP built with Claude Code to test whether AI tools hold to sound architecture and engineering discipline in a domain that punishes shortcuts."
+description: "A manufacturing ERP built to test how quickly I could go from a product idea to a thorough spec to an AI-coded, deployed platform."
 pubDate: 2026-03-20
 tags: ["AI Development", "Manufacturing", "ERP", "Architecture"]
 featured: true
 outcome: "8-module ERP deployed, March 2026"
 role: "Solo builder using Claude Code, with architecture planned in ChatGPT"
 duration: "March 2026, ongoing"
-learningQuestion: "Can AI tools hold to sound architecture and engineering discipline in a domain that punishes shortcuts?"
+learningQuestion: "How efficiently can I go from a general product idea to a thorough spec to an AI-coded platform?"
 primaryTools: ["Claude Code", "Claude API"]
 tools: ["Claude Code", "Claude API", "ChatGPT", "Railway", "Cloudflare"]
 phases:
@@ -15,54 +15,65 @@ phases:
   - { label: "BOM rebuild via discovery", status: "done" }
   - { label: "Cloud deployment", status: "done" }
 features:
-  - { label: "8-module ERP", status: "done" }
-  - { label: "BOM system", status: "done" }
-  - { label: "Cloud deployment", status: "done" }
-cover: "/images/work/ERP Forge - Menu.png"
+  - { label: "8-module ERP", status: "done", description: "Products through invoices, quote to ship end to end" }
+  - { label: "BOM system", status: "done", description: "Multi-level BOMs with revisions and alternates" }
+  - { label: "Cloud deployment", status: "done", description: "Hosted on Railway behind Cloudflare" }
+cover: "/images/work/sample ERP hero.png"
 showCoverOnPage: false
 liveUrl: "https://sample-erp.kyle-mcleod.io"
+statusLabel: "Demo"
+heroImage: "/images/work/sample ERP hero.png"
+since: "March 2026"
+builtWith: ["Claude Code", "Claude API", "ChatGPT", "Railway", "Cloudflare"]
+heroFacts:
+  - { label: "Status", value: "Deployed demo, not in production" }
+  - { label: "Potential", value: "Framework for custom ERPs" }
+buildLogInline: true
 ---
 
-import BuildTimeline from '../../components/BuildTimeline.tsx';
+import BuildLog from '../../components/BuildLog.astro';
 
-<BuildTimeline client:load milestones={[
-  { phase: "Core platform", description: "Full ERP scaffold: products, quotes, orders, inventory, purchasing, manufacturing, shipping, invoices", stats: [{ value: "1 day", label: "build" }], done: true },
-  { phase: "BOM rebuild via discovery", description: "Gave Claude domain context and skills, had it interview me on workflows and BOM config, then rebuild the data model", stats: [{ value: "~4 hrs", label: "build" }], done: true },
-  { phase: "Cloud deployment", description: "Railway and Cloudflare: containerized deploy with DNS and security", stats: [{ value: "1 day", label: "build" }], done: true },
-]} />
+## Why I am building a Sample ERP
 
-## The thesis test
+### 1. Custom built manufacturing software is the future
 
-My other AI builds mostly test speed, meaning how much one person can ship and how fast. Sample ERP tests whether Claude Code holds to sound architecture and engineering discipline in a domain that punishes shortcuts. Bad data models compound in a manufacturing ERP, and a BOM structure that's wrong at month one is expensive to unwind at month six.
+Off-the-shelf-manufacturing software is expensive and does not serve the manufacturers well, since each manufacturer is different. At MacroFab, we built manufacturing workflows in-house because MRPs were expensive and slow to implement, and the alternative was software that didn't match our operations. Other companies such as [Base Power](https://inside.basepowercompany.com/building-the-software-behind-bases-factory) and [Anduril](https://www.anduril.com/news/introducing-arsenalos-tm-anduril-s-digital-manufacturing-backbone) are building their own. 
 
-## The problem
+[Traditional ERPs exist because code was expensive](/blog/hyper-verticalized-saas). Vendors built lowest-common-denominator software for a business segment and then configured it per customer, so big customers got the most features while small manufacturers got the base package or pieced together Excel and point solutions. I wanted to test building an ERP to see how complex it would be to build a custom solution.
 
-Traditional ERPs exist because code was expensive. Vendors built lowest-common-denominator software for a business segment and then configured it per customer, so big customers got the most features while small ones got the base package or pieced together Excel and point solutions.
+### 2. Learn how to build production software
 
-At MacroFab, we built manufacturing workflows in-house because MRPs were expensive and slow to implement, and the alternative was software that didn't match our operations. Sample ERP asks whether lower build costs can change that tradeoff without giving up the rigor an ERP needs.
+I want to see how close I am to being able to build a custom manufacturing solution and practice building software for operations customers. I have seen bad data models lead to punishingly bad platform architecture and performance. I want to see the results of my data models, built and deployed by an AI model to improve how I iterate on product designs and improve my ability to build operations software.
 
-## The approach
+## Features
 
-I worked out the architecture with ChatGPT first, talking through the design on a walk and turning it into a `CLAUDE.md` file and an architecture doc. I settled hosting, the data model, and UI guidelines before Claude Code wrote any code, the same way I'd scope a system for an engineering team. In Claude Code, plan mode turned that business context into a concrete build plan before any code was generated.
+Sample ERP covers products and BOMs, quotes, orders, inventory, purchasing, manufacturing, shipping, and invoices, and the quote-to-order-to-ship workflow runs end to end although with very minimal features.
 
-The BOM rebuild tested that discipline hardest. I gave Claude context on manufacturing BOM structures and had it interview me about real workflows and BOM configuration, and it then rebuilt the data model against my answers. Multi-level BOMs with revisions and alternate components break under a "just make it work" approach. The rebuild took about four hours from kickoff to a restructured BOM system.
-
-## Modules
-
-Sample ERP covers products and BOMs, quotes, orders, inventory, purchasing, manufacturing, shipping, and invoices, and the quote-to-order-to-ship workflow runs end to end.
-
-The BOM system is the deepest module. It supports recursive multi-level BOMs with revision control and alternate components. CSV imports auto-detect columns, and cost rolls up depth-first through the full tree.
+The BOM system is the deepest module. It supports recursive multi-level BOMs with revision control and alternate components, CSV imports that auto-detect columns, and cost that rolls up depth-first through the full tree.
 
 <div class="not-prose my-8">
-  <img src="/images/work/ERPForge%20-%20BOM.png" alt="Sample ERP BOM management interface" class="w-full rounded-xl border border-gray-100" />
+  <img src="/images/work/ERPForge%20-%20BOM.png" alt="Sample ERP BOM screen for a multi-level assembly with components and alternates" class="w-full rounded-xl border border-gray-100" />
 </div>
 
-## The hard parts
+## Process and Progress
 
-Cloud hosting was new to me, and a full day went into Railway and Cloudflare configuration and security. The difficulty came from unfamiliar infrastructure rather than AI capability.
+I scoped the system the way I would scope it for an engineering team. I worked out the architecture with ChatGPT first, then settled hosting, the data model, and UI guidelines in a `CLAUDE.md` file and an architecture doc before Claude Code wrote any code. In Claude Code, plan mode turned that business context into a concrete build plan.
 
-The harder question was whether Claude Code would cut corners on the data model once the domain got complicated. It held up because I scoped the architecture explicitly before the build. When I let it move fast without that scoping, it reached for the quickest version that worked.
+For this build I used:
 
-## Status and next test
+- ChatGPT for architecture planning
+- Claude Code for development
+- Railway for hosting
+- Cloudflare for DNS and security
 
-Sample ERP is deployed but isn't in production. [ERPForge](/work/erpforge) tests whether the discovery-and-architecture workflow behind this build can become reusable skills, so the next system gets built faster with the same rigor.
+The build log below covers the core platform, a rebuild of the BOM system through a discovery interview, and the cloud deployment.
+
+<BuildLog build="sample-erp" />
+
+## Learnings and the Future of my Sample ERP
+
+The main question was how could I go from a general product idea to a thorough product spec to a AI coded platform efficiently. I talked through the architecture and product design with ChatGPT and refined my approach to creating good documentation for an AI agent to work off of. 
+
+This was an early AI project for me and I learned how to setup cloud hosting on Railway with frontend and backend systems. I also refined a product documentation loop I would use later in consulting builds of a similar nature.
+
+Sample ERP is deployed as a rough demo. [ERPForge](/work/erpforge) tests whether the discovery-and-architecture workflow behind this build can become reusable skills, so the next system gets built faster with the same rigor.

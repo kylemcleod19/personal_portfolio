@@ -11,30 +11,30 @@ const entries = (await getCollection('work'))
 // Work-index-only presentation for each build.
 const buildDisplay: Record<string, Pick<WorkBuild, 'scope' | 'status' | 'live' | 'cats' | 'desc' | 'img' | 'kind'>> = {
   'fishward': {
-    scope: 'One app',
-    status: 'Closest to production',
+    scope: 'Consumer app',
+    status: 'Alpha',
     live: true,
     cats: ['Consumer app'],
-    desc: 'My most complete build and the one closest to production. A fishing log and trip planner with voice logging, an AI trip planner, and maps that overlay live tide, wind, flow, and weather data.',
-    img: '/images/work/Fishward Home.png',
+    desc: 'A fishing app that maps live tide, wind, and flow data, logs trips by voice, and plans the next one with AI.',
+    img: '/images/work/fishward hero.png',
     kind: 'screen',
   },
   'sample-erp': {
-    scope: 'One system',
-    status: '8-module ERP deployed',
-    live: true,
+    scope: 'SaaS',
+    status: 'Demo',
+    live: false,
     cats: ['Manufacturing'],
-    desc: 'A manufacturing ERP built with Claude Code to test whether AI tools hold to sound architecture and engineering discipline in a domain that punishes shortcuts.',
-    img: '/images/work/ERP Forge - Menu.png',
+    desc: 'A manufacturing ERP built to test how quickly I could go from a product idea to a thorough spec to an AI-coded, deployed platform.',
+    img: '/images/work/sample ERP hero.png',
     kind: 'cover',
   },
   'erpforge': {
-    scope: 'A factory',
-    status: 'Working demo',
+    scope: 'Software factory',
+    status: 'Demo',
     live: false,
     cats: ['Manufacturing', 'Agents'],
-    desc: "A platform that turns a product consultant's discovery process into reusable AI skills, testing whether custom software can come out of a repeatable process.",
-    img: '/images/work/ERPForge - BOM.png',
+    desc: 'A software factory for manufacturing ERPs, where AI-assisted discovery feeds company-specific knowledge bases that coding agents and people build from.',
+    img: '/images/work/ERPForge Hero.png',
     kind: 'cover',
   },
 };
@@ -62,6 +62,6 @@ const builds: WorkBuild[] = entries
   .reverse();
 ---
 
-<BaseLayout title="Builds" description="Three builds, each asking a bigger version of the same question: what changes when building software gets cheap?">
+<BaseLayout title="Builds" description="Three builds, each asking the same question in a different product space: what changes when building software gets cheap?">
   <WorkIndex client:load builds={builds} lead={{ slug: 'fishward', label: 'Most complete build' }} />
 </BaseLayout>

@@ -35,6 +35,7 @@ const work = defineCollection({
     heroEyebrow: z.string().optional(),
     heroHeadline: z.string().optional(),
     heroText: z.string().optional(),
+    heroWide: z.boolean().default(false), // hero image is a wide desktop screenshot, not a phone screen
     heroFacts: z.array(z.object({ label: z.string(), value: z.string() })).optional(), // status card beside the hero image
     buildLogInline: z.boolean().default(false), // the MDX places <BuildLog />; skip the template's copy
   }),
@@ -64,6 +65,7 @@ const updates = defineCollection({
     pubDate: z.date(), // start date; sorts the log
     dateLabel: z.string().optional(), // display override, e.g. "November 10-23, 2026"
     summary: z.string().optional(), // one-line build log text; falls back to description
+    status: z.enum(['done', 'active']).optional(), // build log marker; defaults to active for the newest update
   }),
 });
 

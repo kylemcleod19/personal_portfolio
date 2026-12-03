@@ -1,58 +1,83 @@
 ---
 title: "ERPForge"
-description: "A platform that turns a product consultant's discovery process into reusable AI skills, testing whether custom software can come out of a repeatable process instead of a one-off build."
+description: "A software factory for manufacturing ERPs, where AI-assisted discovery feeds company-specific knowledge bases that coding agents and people build from."
 pubDate: 2026-04-10
 tags: ["AI Development", "Manufacturing", "Agents"]
 featured: true
-outcome: "Working demo, April 2026"
+outcome: "Demo, April 2026"
 role: "Solo builder writing Claude skills and agent workflows"
 duration: "April 2026, ongoing"
-learningQuestion: "Can a product consultant's workflow be codified into AI skills, turning custom software delivery into a repeatable software factory?"
+learningQuestion: "Rather than build a single ERP, can I build a factory that builds ERPs?"
 primaryTools: ["Claude Code", "Claude API"]
-tools: ["Claude Code", "Claude API", "Claude Skills"]
+tools: ["Claude Code", "Claude API", "Claude Skills", "Railway", "Cloudflare"]
 phases:
   - { label: "Skill authoring", status: "done" }
   - { label: "Platform builder", status: "active" }
 features:
-  - { label: "Discovery interview skill", status: "done" }
-  - { label: "Spec generation", status: "active" }
-  - { label: "Interview, build, iterate loop", status: "planned" }
+  - { label: "Discovery interview skill", status: "done", description: "Interviews a manufacturer about their operation" }
+  - { label: "Spec generation", status: "active", description: "Turns interview answers into a structured spec" }
+  - { label: "Interview, build, iterate loop", status: "planned", description: "From spec to a working system without manual steps" }
 showCoverOnPage: false
 liveUrl: "https://erpforge.kyle-mcleod.io"
-statusLabel: "Working demo"
+statusLabel: "Demo"
+heroImage: "/images/work/ERPForge Hero.png"
+heroWide: true
+since: "April 2026"
+builtWith: ["Claude Code", "Claude API", "Claude Skills", "Railway", "Cloudflare"]
+heroFacts:
+  - { label: "Status", value: "Demo; discovery-to-spec runs, build loop not automated" }
+  - { label: "Potential", value: "Software factory for manufacturing ERPs" }
+buildLogInline: true
 ---
 
-import BuildTimeline from '../../components/BuildTimeline.tsx';
+import BuildLog from '../../components/BuildLog.astro';
+import FeatureCarousel from '../../components/FeatureCarousel.tsx';
 
-<BuildTimeline client:load milestones={[
-  { phase: "Skill authoring", description: "Discovery interview and BOM/product scoping skills, codified from the process used to build Sample ERP", stats: [{ value: "Done", label: "" }], done: true },
-  { phase: "Platform builder", description: "Automate the loop from interview to build and iteration so a spec becomes a working system without manual orchestration", stats: [{ value: "In progress", label: "" }], active: true },
+## Why I am building ERPForge
+
+### 1. Manufacturing Software is ripe for the Software Factory approach
+
+Off-the-shelf-manufacturing software is expensive and does not serve the manufacturers well, since each manufacturer is different. Read my [Hyper-verticalized SaaS](/blog/hyper-verticalized-saas) article or articles from [Base Power](https://inside.basepowercompany.com/building-the-software-behind-bases-factory) and [Anduril](https://www.anduril.com/news/introducing-arsenalos-tm-anduril-s-digital-manufacturing-backbone) for reference. Manufacturers should be able to get near-custom built software to drive their businesses. For that I believe the software factory approach could be a good fit. Rather than build a single software instance, can you build a factory that builds ERPs?
+
+The approach would look something like this:
+
+1. AI-enhanced discovery captures the specific needs of each manufacturing company and learns how to ask good questions to get at those needs.
+2. Company specific knowledge and manufacturing software best practices are documented in separate knowledge bases.
+3. Coding agents and human coders are given tasks from updated documentation to go and update a company specific codebase.
+4. New feedback goes back into the loop and is company specific.
+
+### 2. Building helps me refine my AI product practices
+
+The software factory approach is really the traditional product process with more AI and tools built into the actual documentation and discovery. Building towards the frontier helps me think about how to use AI and documentation tools in my own product practices and vice versa.
+
+I was always building both products and processes, but now the process I build can give me much more leverage on how much product I can deliver. The ultimate realization of this is a software factory, so thinking in those terms helps me be ambitious with my process crafting.
+
+## Features
+
+<FeatureCarousel client:visible frame="desktop" slides={[
+  { title: "Start from a company description", text: "Pick an example manufacturer (guitars, food and beverage, metal fabrication, or electronics assembly), edit it to match your business, or write your own. The AI interviewer uses the description as its starting point.", img: "/images/work/erpforge%20demo%20start%20point.png", alt: "Demo company picker with four example manufacturers and an editable business description" },
+  { title: "AI discovery interview", text: "The interviewer moves through seven stages: intake, routing, modules, gap analysis, review, compilation, and complete. It asks about operations the way I would on a discovery call, starting with how an order moves from placement to shipping.", img: "/images/work/erpforge%20demo%20interviewer.png", alt: "Interview screen on the intake stage, with the AI asking how a typical order moves to shipping" },
+  { title: "Follow-up questions from documents", text: "An uploaded supporting document raises follow-up questions specific to the business, covering inventory, BOM templates, scheduling, labor costing, invoicing, and supplier lead times.", img: "/images/work/erpforge%20follow%20up%20questions.png", alt: "Follow-up questions for a guitar workshop, generated from an uploaded document" },
 ]} />
 
-## The thesis test
+## Process and Progress
 
-On [Sample ERP](/work/sample-erp), the rigor came from my own discovery process: knowing which questions to ask, in what order, and how to turn the answers into architecture decisions. ERPForge tests whether that judgment can be codified into reusable AI skills so that each custom system gets built faster than the one before it. If it can, the skills are the product and the ERP is their output.
+ERPForge started from the process I used on Sample ERP. The discovery skill was first used on its BOM rebuild, where Claude interviewed me about product workflows and configurations and rebuilt the data model from my answers in about four hours. I then turned that process into Claude skills, including `/design-review`, which runs a 10-section structured review before any code gets written.
 
-I call the goal a software factory, meaning a repeatable process that takes a specific business's requirements in and turns out working software without a systems integrator in the middle for months. The test is whether delivery time stays flat as the number of customers grows.
+For this build I used:
 
-## The problem
+- Claude Code for development
+- Claude Skills for the discovery and review workflows
+- Claude API
+- Railway for hosting
+- Cloudflare for DNS and security
 
-Custom systems built around how a specific business operates have required a systems integrator, with weeks of discovery before a proposal and a build. In my experience, discovery takes most of that time and cost. [Sample ERP](/work/sample-erp) covers why off-the-shelf ERPs fit small manufacturers poorly.
+The [demo](https://erpforge.kyle-mcleod.io/) runs the discovery-to-spec flow on its own. The investigation script needs some updating as I haven't played with it in a while.
 
-## The approach
+<BuildLog build="erpforge" />
 
-ERPForge is a platform built on Claude skills that encode a product consultant's discovery process:
+## Learnings and the Future of ERPForge
 
-- `/design-review` runs a 10-section structured review before any code gets written
-- discovery templates cover BOM and product scoping with 80 questions across 12 categories
-The discovery skill was first used on Sample ERP's BOM rebuild, where Claude interviewed me about product workflows and configurations and rebuilt the data model from my answers in about four hours.
+Building a process for customer interviews is not easy, and I have drifted in and out of working on this build. I have applied many of the learnings to my discovery processes and am constantly refining my documentation approach as coding agents change.
 
-The [demo](https://erpforge.kyle-mcleod.io) runs the discovery-to-spec flow on its own. It interviews a user about their manufacturing operation and produces a structured spec and BOM configuration, making the judgment calls I made by hand on Sample ERP.
-
-## The hard parts
-
-Encoding a consultant's judgment takes longer than writing code. Most of the work is making knowledge that usually stays in someone's head explicit and reliable enough for Claude to apply it consistently.
-
-## Status so far
-
-In the demo, the discovery skill turns a structured interview into a usable spec, which covers the input side of the factory. So far I'm the only one who has run it, using my own knowledge of manufacturing operations. The next milestone automates the loop from interview to build and iteration, so the skill produces a working system instead of a spec.
+The build needs real users to prove it out which may be more of a commercial challenge than I am willing to explore, but we will see.
