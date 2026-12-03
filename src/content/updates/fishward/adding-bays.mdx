@@ -1,0 +1,42 @@
+---
+title: "Adding bays"
+description: "A day on the water with a fishing guide moved Fishward beyond rivers. The new bay map layers tides, wind, and weather, and it's still too cluttered."
+build: fishward
+summary: "Tides, wind and forecast layers; the map is still cluttered"
+pubDate: 2026-11-10
+dateLabel: "November 10-23, 2026"
+---
+
+## The trip
+
+I went fishing in a bay with a guide. We stopped at different points, and I talked with him as he read the water and picked out spots.
+
+## Findings
+
+- Guides have spots they like to go to. Which one they pick on a given day depends on weather, tides, and how they read the water once they're out.
+- On the water, guides still work from maps and notes, and they send voice memos.
+- The guides I talked to keep their notes in a journal. They were interested in AI getting those notes into a format they could query.
+- Guides talk to other guides and help each other get their clients on fish.
+
+## Changes to my approach
+
+Fishward was built mostly for rivers. The trip gave me enough insight to build for bays, and it showed me there was water data worth bringing in for a bay.
+
+I saw an opportunity to help guides, but the app stays aimed at all anglers. The goal is to take the data and tools guides use and make them available to anyone, even in crude form, to help them learn to find and catch fish.
+
+## The challenge
+
+A short stretch of river I wade is very different from a longer stretch a guide floats or a section of bay a guide explores. Maps, spots, and areas all needed a full redesign to handle both. I also had to find which data was available for a bay and overlay it in a way that stays readable.
+
+## The build
+
+1. Design the bay map tools. I pulled all the data for one map area to use as a sample, used Mobbin to work through how other apps show information layers on a map, and iterated on which layers to show.
+2. Rework the data model. I worked out how a bay area definition affects the information architecture, and updated water bodies to work for both large areas and small spots. Then I used the app and pushed on the UI to find where it broke.
+
+The bay map now layers NOAA tides and water level, wind, and the weather forecast.
+
+{/* TODO: screenshot of the bay map, e.g. /images/work/Fishward Bay Map.png */}
+
+## Testing in Corpus Christi
+
+I used the new map view to plan and log a trip to Corpus Christi. The map still feels cluttered and needs tweaking, but it gave me a clear display of the tide and weather where I was fishing.

@@ -23,8 +23,20 @@ const work = defineCollection({
     features: z.array(z.object({
       label: z.string(),
       status: z.enum(["done", "active", "planned"]),
+      description: z.string().optional(),
     })).default([]),
     liveUrl: z.string().optional(),
+    // Case study layout D: rail facts, hero row. All optional; blocks render only when set.
+    statusLabel: z.string().optional(), // rail badge; defaults to "Live" when liveUrl is set
+    since: z.string().optional(),
+    builtWith: z.array(z.string()).optional(),
+    demoLogin: z.string().optional(),
+    heroImage: z.string().optional(),
+    heroEyebrow: z.string().optional(),
+    heroHeadline: z.string().optional(),
+    heroText: z.string().optional(),
+    heroFacts: z.array(z.object({ label: z.string(), value: z.string() })).optional(), // status card beside the hero image
+    buildLogInline: z.boolean().default(false), // the MDX places <BuildLog />; skip the template's copy
   }),
 });
 
@@ -42,4 +54,17 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { work, blog };
+// Dated update posts for a build, listed in the build's log and served at /work/<build>/updates/<file>.
+const updates = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    build: z.string(), // slug of the work entry this update belongs to
+    pubDate: z.date(), // start date; sorts the log
+    dateLabel: z.string().optional(), // display override, e.g. "November 10-23, 2026"
+    summary: z.string().optional(), // one-line build log text; falls back to description
+  }),
+});
+
+export const collections = { work, blog, updates };

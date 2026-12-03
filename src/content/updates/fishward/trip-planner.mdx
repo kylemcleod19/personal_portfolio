@@ -1,0 +1,34 @@
+---
+title: "Adding the trip planner"
+description: "Planning moved into the app, with a conversational path and a guided path that both end in a saved trip."
+build: fishward
+summary: "Conversational and guided paths, both ending in a saved trip"
+pubDate: 2026-05-01
+dateLabel: "May 2026"
+---
+
+Before the planner, Fishward was a log. To answer "where should I fish this weekend, given what I know?" I still pulled river data by hand and asked a general AI chat.
+
+## The flow
+
+The planner added two ways in. I can describe a trip in conversation or start from a saved spot. Both follow the same flow:
+
+1. The user states intent, either by describing a trip or picking a saved spot.
+2. AI proposes candidate options, and the app checks them against real place data.
+3. The user picks from the options or refines them.
+4. The app pulls in live conditions and forecast, plus prior history for saved spots.
+5. AI assembles a time-blocked plan and saves it as an upcoming trip.
+
+{/* TODO: screenshots of the conversational and guided planning paths once available */}
+
+## Grounding the AI
+
+The main design decision was how to handle locations in the conversational path. The planner asks the AI for place names and resolves them through a maps API instead of trusting coordinates the model generates. The guided path goes straight to structured selectors because the location is already known. In both, the conversation is one part of the workflow, and maps, verified place data, environmental APIs, and the trip records do the rest.
+
+The same geocoding step applies anywhere a generated answer has to map to a real record, such as a customer or a SKU.
+
+## Lessons
+
+Conversation fits where the problem is unclear, and structured UI fits where the domain is known. Deterministic tools verify hard facts, and external or historical data grounds the decision.
+
+Planning quality depends on saved history and current conditions, so context has to come from the data model, and better prompts can't make up for a weak one.

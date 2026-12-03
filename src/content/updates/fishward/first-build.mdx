@@ -1,0 +1,24 @@
+---
+title: "The four-hour demo"
+description: "The first version of Fishward took about four hours in Lovable. Most of the work came after it."
+build: fishward
+summary: "First version in Lovable, hosted as catchapp"
+pubDate: 2026-03-18
+dateLabel: "March 2026"
+---
+
+The first version took about four hours in Lovable and showed me I could get from product direction to a working interface that quickly. It ran as catchapp, a subdomain of my personal site.
+
+The original question for the project was whether AI tools could produce product depth at prototype speed, and a demo was enough to test that. The harder work came afterward: rebuilding the data model, adding authentication and row-level security, integrating maps and environmental APIs, designing the mobile workflow, adding voice and vision features, and turning AI output into persistent product records.
+
+## The hard parts
+
+External data needed work before the product could use it. USGS and NOAA stations don't share identifiers with each other or with the map services, and each source covers different areas and fails in different ways. Making that data useful took linking, caching, fallbacks, and plain-language interpretation on top of the API calls.
+
+Mobile platform details still needed direct attention, including Safari microphone permissions, safe areas, touch targets, and outdoor readability. AI tooling pushed those problems later in the build but didn't remove them.
+
+Security is still manual work. Authentication and row-level security are conventional, as is isolating demo data, and they sometimes conflict with legitimate AI and voice workflows.
+
+## Lessons
+
+AI is most useful inside traditional software when it turns ambiguous input into structured action, combines several sources of context, or helps a user make a decision. Everything around those moments still depends on ordinary product work: data models, integrations, permissions, and reliability.

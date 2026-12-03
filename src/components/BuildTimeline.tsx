@@ -4,9 +4,10 @@ import { motion } from "framer-motion";
 interface Milestone {
   phase: string;
   description: string;
-  stats: { value: string; label: string }[];
+  stats: { value: string; label?: string }[];
   active?: boolean;
   done?: boolean;
+  href?: string; // when set, the whole row links here
 }
 
 interface BuildTimelineProps {
@@ -24,8 +25,64 @@ interface BuildTimelineProps {
  *       { phase: "Integrations", description: "USGS stream data, maps", stats: [{ value: "~10", label: "prompts" }], active: true },
  *     ]}
  *   />
+ *
+ * Give a milestone an href to make its whole row a link (used by the case study build log).
  */
 export default function BuildTimeline({ milestones }: BuildTimelineProps) {
+  const row = (milestone: Milestone, idx: number) => (
+    <>
+      {/* Phase line */}
+      <div className="flex items-center gap-3">
+        {(milestone.active || milestone.done) && (
+        <span className={milestone.active ? "terminal-icon-active" : "terminal-icon-done"}>
+          {milestone.active ? "▸" : "✓"}
+        </span>
+        )}
+        {!milestone.active && !milestone.done && (
+        <span className="w-3" />
+        )}
+        <span
+          className={`${milestone.active ? "terminal-label-active" : "terminal-label"}${
+            milestone.href ? " transition-colors group-hover:text-accent-600 group-focus-visible:text-accent-600" : ""
+          }`}
+        >
+          {milestone.phase}
+        </span>
+
+        {/* Inline stats */}
+        <span className="flex items-center gap-3 ml-auto">
+          {milestone.stats.map((stat, sIdx) => (
+            <span key={sIdx} className="text-gray-500">
+              <span className="text-accent-600 font-semibold">{stat.value}</span>
+              {stat.label && <>{" "}{stat.label}</>}
+            </span>
+          ))}
+        </span>
+
+        {/* Blinking cursor on active line if no later milestone is also active */}
+        {milestone.active && !milestones.slice(idx + 1).some(m => m.active) && (
+          <motion.span
+            animate={{ opacity: [1, 0] }}
+            transition={{
+              repeat: Infinity,
+              repeatType: "reverse",
+              duration: 0.6,
+              delay: milestones.length * 0.15 + 0.3,
+            }}
+            className="terminal-cursor"
+          />
+        )}
+
+        {milestone.href && <span aria-hidden="true" className="text-accent-600">→</span>}
+      </div>
+
+      {/* Description */}
+      <div className="ml-7 mt-0.5">
+        <span className="text-gray-600 text-xs">{milestone.description}</span>
+      </div>
+    </>
+  );
+
   return (
     <div className="my-10 not-prose">
       <div className="terminal-card">
@@ -46,49 +103,16 @@ export default function BuildTimeline({ milestones }: BuildTimelineProps) {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.15, duration: 0.4, ease: "easeOut" }}
             >
-              {/* Phase line */}
-              <div className="flex items-center gap-3">
-                {(milestone.active || milestone.done) && (
-                <span className={milestone.active ? "terminal-icon-active" : "terminal-icon-done"}>
-                  {milestone.active ? "▸" : "✓"}
-                </span>
-                )}
-                {!milestone.active && !milestone.done && (
-                <span className="w-3" />
-                )}
-                <span className={milestone.active ? "terminal-label-active" : "terminal-label"}>
-                  {milestone.phase}
-                </span>
-
-                {/* Inline stats */}
-                <span className="flex items-center gap-3 ml-auto">
-                  {milestone.stats.map((stat, sIdx) => (
-                    <span key={sIdx} className="text-gray-500">
-                      <span className="text-accent-600 font-semibold">{stat.value}</span>{" "}
-                      {stat.label}
-                    </span>
-                  ))}
-                </span>
-
-                {/* Blinking cursor on active line if no later milestone is also active */}
-                {milestone.active && !milestones.slice(idx + 1).some(m => m.active) && (
-                  <motion.span
-                    animate={{ opacity: [1, 0] }}
-                    transition={{
-                      repeat: Infinity,
-                      repeatType: "reverse",
-                      duration: 0.6,
-                      delay: milestones.length * 0.15 + 0.3,
-                    }}
-                    className="terminal-cursor"
-                  />
-                )}
-              </div>
-
-              {/* Description */}
-              <div className="ml-7 mt-0.5">
-                <span className="text-gray-600 text-xs">{milestone.description}</span>
-              </div>
+              {milestone.href ? (
+                <a
+                  href={milestone.href}
+                  className="group block -mx-2 px-2 py-1 rounded-lg outline-none hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-accent-500"
+                >
+                  {row(milestone, idx)}
+                </a>
+              ) : (
+                row(milestone, idx)
+              )}
             </motion.div>
           ))}
         </div>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BuildLog from '../../components/BuildLog.astro';
 import { getCollection, getEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -11,79 +12,505 @@ const { slug } = Astro.params;
 const entry = await getEntry('work', slug as string);
 if (!entry) return Astro.redirect('/work');
 
-const { Content } = await entry.render();
-const { title, description, tags, cover, showCoverOnPage, outcome, role, duration, pubDate, liveUrl } = entry.data;
+const { Content, headings } = await entry.render();
+const {
+  title, description, cover, pubDate, liveUrl, tools, features,
+  statusLabel, since, builtWith, demoLogin,
+  heroImage, heroEyebrow, heroHeadline, heroText, heroFacts, buildLogInline,
+} = entry.data;
+
+const monthYear = (d: Date, month: 'long' | 'short') =>
+  d.toLocaleDateString('en-US', { month, year: 'numeric', timeZone: 'UTC' });
+
+// Rail facts. Every block below renders only when its data exists.
+const badge = statusLabel ?? (liveUrl ? 'Live' : undefined);
+const badgeIsLive = badge === 'Live';
+const sinceText = since ?? monthYear(pubDate, 'long');
+const builtWithList = builtWith ?? tools;
+const liveHost = liveUrl ? new URL(liveUrl).host : undefined;
+
+// Hero row
+const heroImg = heroImage ?? cover;
+const hasHeroText = Boolean(heroEyebrow || heroHeadline || heroText);
+const hasHero = Boolean(heroImg || hasHeroText || heroFacts?.length);
+
+// Build log: rendered by <BuildLog />, at the page bottom unless the MDX places it (buildLogInline).
+const updates = await getCollection('updates', (u) => u.data.build === slug);
+const showBottomLog = updates.length > 0 && !buildLogInline;
+
+// "On this page": every h2 in the article, plus the build log when the template renders it.
+const toc = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  ...(updates.length > 0 && !buildLogInline ? [{ id: 'build-log', text: 'Build log' }] : []),
+].map((item, i) => ({ ...item, n: String(i + 1).padStart(2, '0') }));
+
+const tocLinkClass =
+  'group flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-50 ' +
+  'aria-[current=location]:bg-accent-50 aria-[current=location]:text-accent-700 aria-[current=location]:font-medium';
+const tocNumClass = 'text-gray-500 tabular-nums group-aria-[current=location]:text-accent-700';
+const demoBtnClass =
+  'block w-full text-center bg-gray-900 text-white rounded-full text-sm font-semibold py-2.5 hover:bg-gray-800 transition-colors';
+const cardClass = 'bg-white border border-gray-100 rounded-xl';
 ---
 
 <BaseLayout title={title} description={description} ogImage={cover}>
-  <article class="max-w-3xl mx-auto px-6 pt-16 pb-24">
-    <!-- Back -->
-    <a href="/work" class="back-link">
-      ← All builds
-    </a>
-
-    <!-- Header -->
-    <header class="mb-10">
-      <div class="flex flex-wrap gap-2 mb-4">
-        {tags.map((tag) => (
-          <span class="text-xs font-medium bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{tag}</span>
-        ))}
-      </div>
-      <h1 class="text-4xl font-bold text-gray-900 mb-4">{title}</h1>
-      <p class="text-xl text-gray-600">{description}</p>
-
-      <!-- Meta bar -->
-      <dl class="mt-8 flex flex-wrap gap-8 border-t border-gray-100 pt-6 text-sm">
-        {role && (
-          <div>
-            <dt class="meta-label">Role</dt>
-            <dd class="meta-value">{role}</dd>
-          </div>
-        )}
-        {duration && (
-          <div>
-            <dt class="meta-label">Duration</dt>
-            <dd class="meta-value">{duration}</dd>
-          </div>
-        )}
-        {outcome && (
-          <div>
-            <dt class="meta-label">Outcome</dt>
-            <dd class="meta-value font-medium text-accent-600">{outcome}</dd>
-          </div>
-        )}
-      </dl>
-    </header>
-
-    <!-- Live link button -->
-    {liveUrl && (
-      <div class="mb-10">
-        <a
-          href={liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-primary inline-flex items-center gap-2 text-sm px-5 py-2.5"
+  <div class="case-study" data-case-study>
+    <!-- Mobile: sticky jump bar under the site header -->
+    {toc.length > 0 && (
+      <div class="min-[900px]:hidden sticky top-[61px] z-40 bg-white border-b border-gray-100 py-2 px-5" data-jump-bar>
+        <button
+          type="button"
+          class="w-full min-h-[44px] flex items-center justify-between gap-3 px-3.5 rounded-xl border border-gray-200 bg-white text-sm text-left"
+          aria-expanded="false"
+          aria-controls="jump-menu"
+          data-jump-button
         >
-          Try it live
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-            <polyline points="15 3 21 3 21 9"/>
-            <line x1="10" y1="14" x2="21" y2="3"/>
-          </svg>
-        </a>
+          <span class="flex gap-2.5 min-w-0">
+            <span class="text-gray-500 tabular-nums" data-jump-num>{toc[0].n}</span>
+            <span class="font-medium text-gray-900 truncate" data-jump-text>{toc[0].text}</span>
+          </span>
+          <span class="shrink-0 text-gray-500">Jump to ▾</span>
+        </button>
+        <nav
+          id="jump-menu"
+          aria-label="On this page"
+          class="absolute left-5 right-5 top-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg p-2"
+          hidden
+          data-jump-menu
+        >
+          {toc.map((item, i) => (
+            <a
+              href={`#${item.id}`}
+              class={`${tocLinkClass} min-h-[40px]`}
+              data-toc-link={item.id}
+              aria-current={i === 0 ? 'location' : undefined}
+            >
+              <span class={tocNumClass}>{item.n}</span>
+              <span>{item.text}</span>
+            </a>
+          ))}
+        </nav>
       </div>
     )}
 
-    <!-- Cover image -->
-    {cover && showCoverOnPage && (
-      <div class="rounded-2xl overflow-hidden mb-12 bg-gray-50 aspect-video">
-        <img src={cover} alt={title} class="w-full h-full object-cover" />
-      </div>
-    )}
+    <div class="max-w-6xl mx-auto px-5 min-[900px]:px-12 pt-8 min-[900px]:pt-14 pb-24">
+      <div class="flex flex-wrap gap-16 items-start">
+        <!-- Rail (desktop) -->
+        <aside class="hidden min-[900px]:block" style="flex: 1 1 260px; max-width: 280px; align-self: stretch;">
+          <div class="flex flex-col gap-4 h-full">
+            <!-- Facts -->
+            <div class={`${cardClass} p-5 flex flex-col gap-4`} data-facts>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-base font-bold tracking-tight text-gray-900">{title}</span>
+                {badge && (
+                  <span class={`text-xs px-2 py-0.5 rounded-full border ${badgeIsLive ? 'bg-green-50 text-green-700 border-green-100' : 'bg-gray-50 text-gray-600 border-gray-200'}`}>
+                    {badge}
+                  </span>
+                )}
+              </div>
+              <dl class="flex flex-col gap-3 text-[13px] leading-[1.45]">
+                <div>
+                  <dt class="text-xs text-gray-500">Since</dt>
+                  <dd class="text-gray-800">{sinceText}</dd>
+                </div>
+                {builtWithList.length > 0 && (
+                  <div>
+                    <dt class="text-xs text-gray-500">Built with</dt>
+                    <dd class="text-gray-800">{builtWithList.join(', ')}</dd>
+                  </div>
+                )}
+              </dl>
+              {liveUrl && (
+                <div class="flex flex-col gap-2">
+                  <a href={liveUrl} target="_blank" rel="noopener noreferrer" class={demoBtnClass}>Try the demo →</a>
+                  {demoLogin && <p class="text-xs text-gray-500 text-center">Login: {demoLogin}</p>}
+                </div>
+              )}
+            </div>
 
-    <!-- Content -->
-    <div class="prose-portfolio">
-      <Content />
+            <!-- Features -->
+            {features.length > 0 && (
+              <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 flex flex-col gap-3.5">
+                <span class="text-xs font-semibold uppercase tracking-[0.1em] text-gray-500">Features</span>
+                <ul class="flex flex-col gap-3 text-[13px]">
+                  {features.map((f) => (
+                    <li class="grid grid-cols-[14px_minmax(0,1fr)] gap-2">
+                      <span aria-hidden="true" class={f.status === 'done' ? 'text-green-600' : 'text-accent-600'}>
+                        {f.status === 'done' ? '✓' : f.status === 'active' ? '▸' : ''}
+                      </span>
+                      <span class="flex flex-col">
+                        <span class="flex items-center gap-2 flex-wrap">
+                          <span class={f.status === 'planned' ? 'font-semibold text-gray-500' : 'font-semibold text-gray-900'}>{f.label}</span>
+                          {f.status === 'active' && (
+                            <span class="text-[11px] px-1.5 py-px rounded-full bg-accent-50 text-accent-700 border border-accent-100">In testing</span>
+                          )}
+                        </span>
+                        {f.description && <span class="text-gray-600">{f.description}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <!-- Sticky: contents + demo card -->
+            {(toc.length > 0 || liveUrl) && (
+              <div class="sticky top-[85px] flex flex-col gap-3">
+                {toc.length > 0 && (
+                  <nav aria-label="On this page" class={`${cardClass} p-3`}>
+                    <span class="block px-2.5 pt-1.5 pb-2 text-xs font-semibold uppercase tracking-[0.1em] text-gray-500">On this page</span>
+                    {toc.map((item, i) => (
+                      <a
+                        href={`#${item.id}`}
+                        class={tocLinkClass}
+                        data-toc-link={item.id}
+                        aria-current={i === 0 ? 'location' : undefined}
+                      >
+                        <span class={tocNumClass}>{item.n}</span>
+                        <span>{item.text}</span>
+                      </a>
+                    ))}
+                  </nav>
+                )}
+                {liveUrl && (
+                  <div class={`${cardClass} p-4 flex flex-col gap-3 cs-demo`} data-demo>
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="text-sm font-bold tracking-tight text-gray-900">{title}</span>
+                      {badge && (
+                        <span class={`text-xs px-2 py-0.5 rounded-full border ${badgeIsLive ? 'bg-green-50 text-green-700 border-green-100' : 'bg-gray-50 text-gray-600 border-gray-200'}`}>
+                          {badge}
+                        </span>
+                      )}
+                    </div>
+                    <a href={liveUrl} target="_blank" rel="noopener noreferrer" class={demoBtnClass}>Try the demo →</a>
+                    {demoLogin && <p class="text-xs text-gray-500 text-center">Login: {demoLogin}</p>}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <article style="flex: 999 1 560px; min-width: 0;">
+          <div class="max-w-[760px]">
+            <a href="/work" class="back-link">← All builds</a>
+            <h1 class="text-[36px] min-[900px]:text-[48px] leading-[1.1] font-bold tracking-tight text-gray-900 mb-4">{title}</h1>
+            <p class="text-[17px] min-[900px]:text-[20px] leading-[1.4] text-gray-600">{description}</p>
+
+            {hasHero && (
+              <div class="mt-8 grid grid-cols-[140px_minmax(0,1fr)] min-[900px]:grid-cols-[240px_minmax(0,1fr)] gap-x-5 min-[900px]:gap-x-8 gap-y-3 items-center">
+                {heroImg && (
+                  <div class="min-[900px]:row-span-2 bg-gray-50 border border-gray-100 rounded-xl p-3 min-[900px]:p-5 flex justify-center">
+                    <img src={heroImg} alt={`${title} screenshot`} class="w-full max-w-[200px] rounded-[10px]" />
+                  </div>
+                )}
+                {(heroEyebrow || heroHeadline) && (
+                  <div class={`flex flex-col gap-3 ${heroText ? 'min-[900px]:self-end' : ''} ${heroImg ? '' : 'col-span-2'}`}>
+                    {heroEyebrow && <span class="text-xs uppercase tracking-[0.1em] text-gray-500">{heroEyebrow}</span>}
+                    {heroHeadline && <p class="text-[18px] min-[900px]:text-[22px] font-semibold leading-[1.35] text-gray-900">{heroHeadline}</p>}
+                  </div>
+                )}
+                {heroText && (
+                  <p class={`col-span-2 text-[15px] min-[900px]:text-base leading-[1.625] text-gray-700 ${heroImg ? 'min-[900px]:col-span-1 min-[900px]:col-start-2 min-[900px]:self-start' : ''}`}>
+                    {heroText}
+                  </p>
+                )}
+                {heroFacts && heroFacts.length > 0 && (
+                  <dl class={`${cardClass} p-4 min-[900px]:p-5 flex flex-col gap-4 ${heroImg ? 'min-[900px]:col-start-2' : 'col-span-2'}`}>
+                    {heroFacts.map((fact) => (
+                      <div class="flex flex-col gap-1">
+                        <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-gray-500">{fact.label}</dt>
+                        <dd class="text-[14px] min-[900px]:text-base leading-[1.5] text-gray-800">{fact.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            )}
+
+            <!-- Mobile: facts + features under the hero -->
+            <div class="min-[900px]:hidden mt-8 flex flex-col gap-4">
+              <div class={`${cardClass} p-5 flex flex-col gap-4`} data-facts>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-base font-bold tracking-tight text-gray-900">{title}</span>
+                  {badge && (
+                    <span class={`text-xs px-2 py-0.5 rounded-full border ${badgeIsLive ? 'bg-green-50 text-green-700 border-green-100' : 'bg-gray-50 text-gray-600 border-gray-200'}`}>
+                      {badge}
+                    </span>
+                  )}
+                </div>
+                <dl class="flex flex-col gap-3 text-[13px] leading-[1.45]">
+                  <div>
+                    <dt class="text-xs text-gray-500">Since</dt>
+                    <dd class="text-gray-800">{sinceText}</dd>
+                  </div>
+                  {builtWithList.length > 0 && (
+                    <div>
+                      <dt class="text-xs text-gray-500">Built with</dt>
+                      <dd class="text-gray-800">{builtWithList.join(', ')}</dd>
+                    </div>
+                  )}
+                </dl>
+                {liveUrl && (
+                  <div class="flex flex-col gap-2">
+                    <a href={liveUrl} target="_blank" rel="noopener noreferrer" class={`${demoBtnClass} min-h-[44px] flex items-center justify-center`}>Try the demo →</a>
+                    {demoLogin && <p class="text-xs text-gray-500 text-center">Login: {demoLogin}</p>}
+                  </div>
+                )}
+              </div>
+              {features.length > 0 && (
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 flex flex-col gap-3.5">
+                  <span class="text-xs font-semibold uppercase tracking-[0.1em] text-gray-500">Features</span>
+                  <ul class="flex flex-col gap-3 text-[13px]">
+                    {features.map((f) => (
+                      <li class="grid grid-cols-[14px_minmax(0,1fr)] gap-2">
+                        <span aria-hidden="true" class={f.status === 'done' ? 'text-green-600' : 'text-accent-600'}>
+                          {f.status === 'done' ? '✓' : f.status === 'active' ? '▸' : ''}
+                        </span>
+                        <span class="flex flex-col">
+                          <span class="flex items-center gap-2 flex-wrap">
+                            <span class={f.status === 'planned' ? 'font-semibold text-gray-500' : 'font-semibold text-gray-900'}>{f.label}</span>
+                            {f.status === 'active' && (
+                              <span class="text-[11px] px-1.5 py-px rounded-full bg-accent-50 text-accent-700 border border-accent-100">In testing</span>
+                            )}
+                          </span>
+                          {f.description && <span class="text-gray-600">{f.description}</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            <div class="prose-portfolio mt-14">
+              <Content />
+            </div>
+
+            {showBottomLog && (
+              <section id="build-log" class="mt-16">
+                <div class="prose-portfolio">
+                  <h2>Build log</h2>
+                </div>
+                <BuildLog build={slug as string} anchor={false} />
+              </section>
+            )}
+          </div>
+        </article>
+      </div>
     </div>
-  </article>
+
+    <!-- Mobile: sticky demo bar, shown once the facts card scrolls away -->
+    {liveUrl && (
+      <div class="min-[900px]:hidden sticky bottom-0 z-40 bg-white border-t border-gray-100 px-5 pt-2.5 cs-demo cs-demo-bar" data-demo>
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex flex-col min-w-0">
+            <span class="text-sm font-bold text-gray-900">{title}</span>
+            <span class="text-xs text-gray-500 truncate">{demoLogin ? 'Demo account ready' : liveHost}</span>
+          </div>
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 min-h-[44px] inline-flex items-center px-5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-800 transition-colors"
+          >
+            Try the demo →
+          </a>
+        </div>
+      </div>
+    )}
+  </div>
 </BaseLayout>
+
+<style is:global>
+  .case-study .prose-portfolio [id],
+  .case-study #build-log {
+    scroll-margin-top: 130px;
+  }
+  @media (min-width: 900px) {
+    .case-study .prose-portfolio [id],
+    .case-study #build-log {
+      scroll-margin-top: 85px;
+    }
+  }
+  @media (max-width: 899px) {
+    .case-study .prose-portfolio h2 {
+      font-size: 22px;
+      line-height: 1.3;
+    }
+  }
+  /* Case study tables hold sentences: let both columns wrap and scroll sideways on narrow screens */
+  .case-study .prose-portfolio table td:first-child,
+  .case-study .prose-portfolio table th:first-child {
+    white-space: normal;
+  }
+  .case-study .prose-portfolio table td,
+  .case-study .prose-portfolio table th {
+    min-width: 260px;
+  }
+  /* Phones: stack each table row (left cell over right cell) so nothing runs off screen */
+  @media (max-width: 639px) {
+    .case-study .prose-portfolio table,
+    .case-study .prose-portfolio table thead,
+    .case-study .prose-portfolio table tbody,
+    .case-study .prose-portfolio table tr,
+    .case-study .prose-portfolio table th,
+    .case-study .prose-portfolio table td {
+      display: block;
+      min-width: 0;
+      white-space: normal;
+    }
+    .case-study .prose-portfolio table {
+      overflow: visible;
+    }
+    .case-study .prose-portfolio table thead tr {
+      padding-bottom: 8px;
+      border-bottom: 2px solid #111827;
+    }
+    .case-study .prose-portfolio table thead th {
+      padding: 0;
+      border: 0;
+    }
+    .case-study .prose-portfolio table thead th + th {
+      color: #6b7280;
+      font-weight: 500;
+    }
+    .case-study .prose-portfolio table tbody tr {
+      padding: 12px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .case-study .prose-portfolio table tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .case-study .prose-portfolio table tbody td {
+      padding: 0;
+      border: 0;
+    }
+    .case-study .prose-portfolio table tbody td + td {
+      margin-top: 4px;
+      color: #4b5563;
+    }
+  }
+  .case-study .prose-portfolio > :first-child {
+    margin-top: 0;
+  }
+  .case-study #build-log .prose-portfolio h2 {
+    margin-top: 0;
+  }
+  .cs-demo-bar {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+  .cs-demo {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+  }
+  .cs-demo[data-show='true'] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 200ms ease;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-case-study]');
+  if (root) {
+    const desktop = window.matchMedia('(min-width: 900px)');
+    const shown = (el: Element) => el.getClientRects().length > 0;
+
+    // Scroll-spy for the contents card and the mobile jump bar.
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+    const ids = [...new Set(links.map((a) => a.dataset.tocLink!))];
+    const targets = ids.map((id) => document.getElementById(id)).filter((t): t is HTMLElement => t !== null);
+    const jumpBar = root.querySelector<HTMLElement>('[data-jump-bar]');
+    const jumpNum = root.querySelector('[data-jump-num]');
+    const jumpText = root.querySelector('[data-jump-text]');
+    let current = '';
+
+    const setActive = (id: string) => {
+      if (id === current) return;
+      current = id;
+      for (const a of links) {
+        if (a.dataset.tocLink === id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+      const active = links.find((a) => a.dataset.tocLink === id);
+      if (active && jumpNum && jumpText) {
+        const [num, text] = active.querySelectorAll('span');
+        jumpNum.textContent = num?.textContent ?? '';
+        jumpText.textContent = text?.textContent ?? '';
+      }
+    };
+
+    const line = () => (desktop.matches ? 85 : 61 + (jumpBar?.offsetHeight ?? 0)) + 24;
+    const update = () => {
+      if (!targets.length) return;
+      const doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+        setActive(targets[targets.length - 1].id);
+        return;
+      }
+      let id = targets[0].id;
+      for (const t of targets) if (t.getBoundingClientRect().top <= line()) id = t.id;
+      setActive(id);
+    };
+
+    // Demo card (desktop) and demo bar (mobile): visible once the facts card is fully above the viewport.
+    const facts = [...root.querySelectorAll<HTMLElement>('[data-facts]')];
+    const demos = [...root.querySelectorAll<HTMLElement>('[data-demo]')];
+    const setDemo = (show: boolean) => demos.forEach((d) => { d.dataset.show = String(show); });
+    const checkFacts = () => {
+      const f = facts.find(shown);
+      if (f && demos.length) setDemo(f.getBoundingClientRect().bottom < 0);
+    };
+
+    if (targets.length) {
+      const spy = new IntersectionObserver(update, { rootMargin: '-80px 0px 0px 0px', threshold: [0, 1] });
+      targets.forEach((t) => spy.observe(t));
+    }
+    // Scroll fallback keeps the spy and the demo card right when observer callbacks are coalesced.
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); checkFacts(); });
+    }, { passive: true });
+    update();
+    checkFacts();
+
+    if (demos.length && facts.length) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!shown(e.target)) continue;
+          setDemo(!e.isIntersecting && e.boundingClientRect.top < 0);
+        }
+      });
+      facts.forEach((f) => io.observe(f));
+      desktop.addEventListener('change', () => { checkFacts(); update(); });
+    }
+
+    // Mobile jump menu.
+    const btn = root.querySelector<HTMLButtonElement>('[data-jump-button]');
+    const menu = root.querySelector<HTMLElement>('[data-jump-menu]');
+    if (btn && menu) {
+      const setOpen = (open: boolean) => {
+        btn.setAttribute('aria-expanded', String(open));
+        menu.hidden = !open;
+      };
+      btn.addEventListener('click', () => setOpen(menu.hidden));
+      menu.addEventListener('click', (e) => {
+        if ((e.target as Element).closest('a')) setOpen(false);
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !(e.target as Element).closest('[data-jump-bar]')) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+    }
+  }
+</script>

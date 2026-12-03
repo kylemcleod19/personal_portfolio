@@ -12,10 +12,10 @@ const entries = (await getCollection('work'))
 const buildDisplay: Record<string, Pick<WorkBuild, 'scope' | 'status' | 'live' | 'cats' | 'desc' | 'img' | 'kind'>> = {
   'fishward': {
     scope: 'One app',
-    status: 'Live, in daily use',
+    status: 'Closest to production',
     live: true,
-    cats: ['Personal software'],
-    desc: 'A fishing log and trip-planning app that combines standard product workflows with voice, vision, conversational AI, maps, and live environmental data.',
+    cats: ['Consumer app'],
+    desc: 'My most complete build and the one closest to production. A fishing log and trip planner with voice logging, an AI trip planner, and maps that overlay live tide, wind, flow, and weather data.',
     img: '/images/work/Fishward Home.png',
     kind: 'screen',
   },
@@ -63,5 +63,5 @@ const builds: WorkBuild[] = entries
 ---
 
 <BaseLayout title="Builds" description="Three builds, each asking a bigger version of the same question: what changes when building software gets cheap?">
-  <WorkIndex client:load builds={builds} />
+  <WorkIndex client:load builds={builds} lead={{ slug: 'fishward', label: 'Most complete build' }} />
 </BaseLayout>

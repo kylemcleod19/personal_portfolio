@@ -110,6 +110,9 @@
                   "active",
                   "planned"
                 ]
+              },
+              "description": {
+                "type": "string"
               }
             },
             "required": [
@@ -123,8 +126,55 @@
         "liveUrl": {
           "type": "string"
         },
-        "$schema": {
+        "statusLabel": {
           "type": "string"
+        },
+        "since": {
+          "type": "string"
+        },
+        "builtWith": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "demoLogin": {
+          "type": "string"
+        },
+        "heroImage": {
+          "type": "string"
+        },
+        "heroEyebrow": {
+          "type": "string"
+        },
+        "heroHeadline": {
+          "type": "string"
+        },
+        "heroText": {
+          "type": "string"
+        },
+        "heroFacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "buildLogInline": {
+          "type": "boolean",
+          "default": false
         }
       },
       "required": [

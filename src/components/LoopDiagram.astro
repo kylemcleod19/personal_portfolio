@@ -1,0 +1,46 @@
+---
+// Paragraph (slot) beside a square two-node feedback loop diagram.
+interface Props {
+  top: string; // upper node, e.g. "Plan"
+  bottom: string; // lower node, e.g. "Log"
+  down: [string, string]; // label on the top -> bottom arrow, two lines
+  up: [string, string]; // label on the bottom -> top arrow, two lines
+}
+
+const { top, bottom, down, up } = Astro.props;
+---
+
+<div class="not-prose grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_240px] gap-6 sm:gap-8 items-center my-8">
+  <div class="prose-portfolio [&>p:last-child]:mb-0">
+    <slot />
+  </div>
+  <svg
+    viewBox="0 0 280 280"
+    class="w-full max-w-[240px] mx-auto"
+    role="img"
+    aria-label={`${top} leads to ${bottom} through ${down.join(' ')}; ${bottom} leads back to ${top} through ${up.join(' ')}.`}
+  >
+    <defs>
+      <marker id="loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="#0284c7" />
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="278" height="278" rx="12" fill="#f9fafb" stroke="#f3f4f6" />
+    <!-- top -> bottom, right side -->
+    <path d="M182 56H222Q242 56 242 76V204Q242 224 222 224H186" fill="none" stroke="#d1d5db" stroke-width="2" marker-end="url(#loop-arrow)" />
+    <!-- bottom -> top, left side -->
+    <path d="M98 224H58Q38 224 38 204V76Q38 56 58 56H94" fill="none" stroke="#d1d5db" stroke-width="2" marker-end="url(#loop-arrow)" />
+    <rect x="98" y="38" width="84" height="36" rx="18" fill="#111827" />
+    <text x="140" y="61" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">{top}</text>
+    <rect x="98" y="206" width="84" height="36" rx="18" fill="#111827" />
+    <text x="140" y="229" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">{bottom}</text>
+    <text x="230" y="136" text-anchor="end" font-size="12" fill="#0369a1">
+      <tspan x="230">{down[0]}</tspan>
+      <tspan x="230" dy="16">{down[1]}</tspan>
+    </text>
+    <text x="50" y="136" text-anchor="start" font-size="12" fill="#4b5563">
+      <tspan x="50">{up[0]}</tspan>
+      <tspan x="50" dy="16">{up[1]}</tspan>
+    </text>
+  </svg>
+</div>

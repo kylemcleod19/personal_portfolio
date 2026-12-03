@@ -7,14 +7,19 @@ import ExperimentLoop from '../components/ExperimentLoop.tsx';
 import type { LoopItem, LoopThread, Thumb } from '../components/ExperimentLoop.tsx';
 import { THREADS } from '../components/threads';
 
+// Fishward leads as the most complete build; the rest follow oldest first.
+const LEAD_BUILD = 'fishward';
 const workEntries = (await getCollection('work'))
-  .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+  .sort((a, b) =>
+    Number(b.slug === LEAD_BUILD) - Number(a.slug === LEAD_BUILD) ||
+    a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 // Homepage-only presentation for each build: list thumbnail and status label.
-const buildDisplay: Record<string, { meta: string; thumb: Thumb }> = {
-  'fishward': { meta: 'Live', thumb: { kind: 'screen', src: '/images/work/Fishward Home.png', alt: 'Fishward home screen' } },
+// A build with useDescription shows its description as the blurb instead of its learning question.
+const buildDisplay: Record<string, { meta: string; thumb: Thumb; useDescription?: boolean }> = {
+  'fishward': { meta: 'Closest to production', useDescription: true, thumb: { kind: 'screen', src: '/images/work/Fishward Home.png', alt: 'Fishward home screen' } },
   'sample-erp': { meta: 'Live', thumb: { kind: 'stat', value: '8', label: 'modules' } },
   'erpforge': { meta: 'Working demo', thumb: { kind: 'cover', src: '/images/work/ERPForge - BOM.png', alt: 'ERPForge BOM screen' } },
 };
@@ -27,7 +32,9 @@ const buildItems: LoopItem[] = workEntries.map((entry) => {
   const display = buildDisplay[entry.slug];
   return {
     title: entry.data.title,
-    blurb: entry.data.learningQuestion ?? entry.data.description,
+    blurb: display?.useDescription
+      ? entry.data.description
+      : entry.data.learningQuestion ?? entry.data.description,
     href: `/work/${entry.slug}`,
     meta: display?.meta ?? 'Build',
     thumb: display?.thumb ?? (entry.data.cover

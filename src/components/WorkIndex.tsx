@@ -22,6 +22,7 @@ export interface WorkBuild {
 
 interface WorkIndexProps {
   builds: WorkBuild[]; // newest first; the scope graphic only renders for exactly three
+  lead?: { slug: string; label: string }; // build featured when none is selected; defaults to the newest
 }
 
 const C = {
@@ -33,13 +34,13 @@ const C = {
   a500: "#0ea5e9",
 };
 
-const CATS = ["All", "Live", "Manufacturing", "Personal software", "Agents"] as const;
+const CATS = ["All", "Live", "Manufacturing", "Consumer app", "Agents"] as const;
 type Cat = (typeof CATS)[number];
 
 const CTX: Record<Exclude<Cat, "All">, string> = {
   Live: "Running and in use today.",
   Manufacturing: "ERP software for manufacturers, where the domain is the hard part.",
-  "Personal software": "Software built for an audience of one, used every day.",
+  "Consumer app": "Apps for individual users, shaped first by my own use.",
   Agents: "Skills and agent workflows that run a process, not just a prompt.",
 };
 
@@ -230,7 +231,7 @@ function BuildRow({ b, index }: { b: WorkBuild; index: number }) {
   );
 }
 
-export default function WorkIndex({ builds }: WorkIndexProps) {
+export default function WorkIndex({ builds, lead }: WorkIndexProps) {
   const [sel, setSel] = useState<string | null>(null);
   const [hov, setHov] = useState<string | null>(null);
   const [cat, setCat] = useState<Cat>("All");
@@ -248,7 +249,8 @@ export default function WorkIndex({ builds }: WorkIndexProps) {
   };
 
   const capBuild = bySlug(hov ?? sel);
-  const featured = bySlug(sel) ?? builds[0];
+  const leadBuild = lead ? bySlug(lead.slug) : null;
+  const featured = bySlug(sel) ?? leadBuild ?? builds[0];
   const rest = builds.filter((b) => b !== featured);
   const catItems = builds.filter((b) => match(b, cat));
   const liveCount = builds.filter((b) => b.live).length;
@@ -318,7 +320,11 @@ export default function WorkIndex({ builds }: WorkIndexProps) {
               <Thumb b={featured} large />
               <div className="flex flex-col gap-3.5 max-w-[600px]">
                 <span className="text-xs font-semibold uppercase tracking-widest text-accent-700">
-                  {sel ? `Build ${featured.n} · ${featured.scope}` : `Latest · ${featured.date}`}
+                  {sel
+                    ? `Build ${featured.n} · ${featured.scope}`
+                    : leadBuild && lead
+                      ? `${lead.label} · ${featured.date}`
+                      : `Latest · ${featured.date}`}
                 </span>
                 <h2 className="text-[32px] md:text-[44px] leading-[1.05] tracking-[-0.04em] font-extrabold text-gray-900 group-hover:text-accent-700 transition-colors">
                   {featured.title}

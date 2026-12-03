@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const updates = await getCollection('updates');
+  return updates.map((entry) => ({
+    params: { slug: entry.data.build, update: entry.slug.split('/').pop() },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'updates'> };
+const build = await getEntry('work', entry.data.build);
+const { Content } = await entry.render();
+const { title, description, pubDate, dateLabel } = entry.data;
+const buildHref = `/work/${entry.data.build}`;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout title={`${title} | ${build?.data.title ?? entry.data.build}`} description={description}>
+  <article class="max-w-2xl mx-auto px-6 pt-16 pb-24">
+    <a href={`${buildHref}#build-log`} class="back-link">
+      ← {build?.data.title ?? 'Build'} log
+    </a>
+
+    <header class="mb-10">
+      <time class="text-sm text-gray-500">{dateLabel ?? fmt(pubDate)}</time>
+      <h1 class="text-4xl font-bold text-gray-900 mt-2 mb-4">{title}</h1>
+      <p class="text-lg text-gray-600">{description}</p>
+    </header>
+
+    <div class="prose-portfolio">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

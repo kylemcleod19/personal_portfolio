@@ -51,11 +51,11 @@ const isActive = (href: string) => Astro.url.pathname.startsWith(href);
   </head>
   <body class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-50 h-[61px] bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
-      <nav class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between">
-        <a href="/" class="font-semibold text-lg text-white hover:text-accent-400 transition-colors">
+      <nav class="max-w-6xl mx-auto px-5 sm:px-6 h-full flex items-center justify-between gap-4">
+        <a href="/" class="shrink-0 whitespace-nowrap font-semibold text-base sm:text-lg text-white hover:text-accent-400 transition-colors">
           Kyle McLeod
         </a>
-        <ul class="flex items-center gap-8 text-sm font-medium text-gray-300">
+        <ul class="flex items-center gap-4 sm:gap-8 whitespace-nowrap text-[13px] sm:text-sm font-medium text-gray-300">
           {navLinks.map((link) => (
             <li>
               <a

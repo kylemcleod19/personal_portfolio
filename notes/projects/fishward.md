@@ -41,10 +41,28 @@
 - Real-time and historical river flow data (USGS integration)
 - Weather data
 - Map / location tracking and spot tracking UI
+- AI trip planning assistant (May 2026)
+- Bay maps with NOAA tides / water level, wind, and weather forecast layers (Nov 2026, still cluttered)
 
 ## What's Next
 - AI summaries and insights from river and weather data
-- AI trip planning assitant
+- Reduce bay map clutter
+
+## Timeline
+- Mar 2026: four-hour Lovable demo, hosted as catchapp subdomain of kyle-mcleod.io
+- May 2026: trip planner
+- Nov 3, 2026: new brand and hosting
+    - Ended the Lovable version; moved to Claude Code to consolidate approaches and invest more in the app
+    - Name: Fishward = pointing people "toward fish", playful brand
+    - Design: Mobbin, Strava as reference for map interaction and logging
+    - Hosting: own domain fishwardai.com on Cloudflare
+- Nov 10-23, 2026: adding bays
+    - Guide trip in the bay: guides pick spots by weather, tides, reading the water; use maps, notes, voice memos; keep journals and want AI to make them queryable; guides share with each other
+    - Goal: give all anglers the data and tools guides use, even crudely; not a guide-only redesign
+    - Challenge: wade stretch vs float vs bay section are different map shapes; maps, spots, areas need redesign; find and overlay bay data
+    - Steps: sample data for one bay area, Mobbin research on map info layers, iterate layers; rework data model so water bodies handle large areas and small spots; push the UI until it breaks
+    - Corpus Christi test: planned and logged trip in new map view; map cluttered, tide and weather display useful
+- Portfolio: update posts live at /work/fishward/updates/<slug> (src/content/updates/fishward/)
 
 ## Interesting Angles / Talking Points
 - Personal apps as a new product category enabled by Claude
@@ -59,7 +77,7 @@
 - Speed of build: one person, small scope, real utility
 
 ## Open Questions / Exploring
-- App name
+- App name (resolved Nov 2026: Fishward)
 - Mobile app vs web based site
 - Creating better AI prompts and skills to more efficiently craft thoughthful product features
 

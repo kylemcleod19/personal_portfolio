@@ -1,139 +1,108 @@
 ---
 title: "Fishward"
-description: "A fishing log and trip-planning app that combines standard product workflows with voice, vision, conversational AI, maps, and live environmental data. I use it to practice directing AI development and to test where AI features make software more useful."
+description: "My most complete build and the one closest to production. A fishing log and trip planner with voice logging, an AI trip planner, and maps that overlay live tide, wind, flow, and weather data."
 pubDate: 2026-03-18
-tags: ["Applied Experiment", "Working Product", "AI-Assisted Development", "Personal Software", "External Data"]
+tags: ["Applied Experiment", "Working Product", "AI-Assisted Development", "Consumer App", "External Data"]
 featured: true
-outcome: "Working personal product, in active use and development"
+outcome: "Live, closest to production of my builds"
 role: "Product lead and AI-directed builder"
 duration: "March 2026–present"
-learningQuestion: "What can a product leader learn by building and using a complete personal application with AI?"
-primaryTools: ["Lovable"]
-tools: ["Lovable", "Gemini API", "Supabase"]
+learningQuestion: "How close to production can AI-directed development take a full-featured app, including complex UI like a map with live data overlays?"
+primaryTools: ["Claude Code"]
+tools: ["Claude Code", "Lovable", "Railway", "Postgres", "Cloudflare", "Claude Design", "Mobbin"]
 phases:
   - { label: "Remember", status: "done" }
   - { label: "Understand", status: "done" }
   - { label: "Plan", status: "done" }
   - { label: "Learn", status: "active" }
 features:
-  - { label: "Voice logging", status: "done" }
-  - { label: "AI trip planner", status: "done" }
-  - { label: "Live conditions", status: "done" }
-  - { label: "Tackle ID", status: "done" }
+  - { label: "Voice logging", status: "done", description: "Spoken notes become trip and catch records" }
+  - { label: "AI trip planner", status: "done", description: "Plans from a conversation or a saved spot" }
+  - { label: "Live conditions", status: "done", description: "USGS flow, NOAA tides, wind and forecast" }
+  - { label: "Tackle ID", status: "done", description: "Catches linked to species and tackle records" }
+  - { label: "Bay maps", status: "active", description: "Tides, wind and weather over a bay; still cluttered" }
 cover: "/images/work/Fishward Home.png"
 showCoverOnPage: false
 liveUrl: "https://fishwardai.com"
+since: "March 2026"
+builtWith: ["Claude Code", "Railway", "Postgres", "Cloudflare", "Claude Design", "Mobbin"]
+heroImage: "/images/work/fishward hero.png"
+heroFacts:
+  - { label: "Status", value: "Live web application undergoing personal tests and iteration" }
+  - { label: "Potential", value: "Mobile app for consumers and fishing guides and services marketplace" }
+buildLogInline: true
+# demoLogin: Kyle to provide
 ---
 
-import BuildTimeline from '../../components/BuildTimeline.tsx';
+import BuildLog from '../../components/BuildLog.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import FeatureCarousel from '../../components/FeatureCarousel.tsx';
 
-<BuildTimeline client:load milestones={[
-  { phase: "Remember", description: "Trip logging, saved spots, tackle catalog, and persistent drafts built for one-handed outdoor use", stats: [], done: true },
-  { phase: "Understand", description: "Maps, USGS flow, NOAA tides, and weather attached to spot and trip history", stats: [], done: true },
-  { phase: "Plan", description: "Conversational or guided trip planning grounded in real conditions and saved history", stats: [], done: true },
-  { phase: "Learn", description: "Using saved history to improve recommendations over time", stats: [], active: true },
+## Why I am building Fishward
+
+### 1. I want a fishing app for me
+
+I love to fish. Particularly I love to explore local waters through fly fishing. I love the process of researching places around me to go explore, getting on the water, trying to find fish, finding the right flies, and ultimately catching fish.
+
+I also love maps and data. As a fly fisher, I use Google maps to scout rivers and bays for fishy looking spots and access. I mark my fishing holes so I can come back and apply what I learned from previous trips. I use river flow and tidal data to understand how the water will be behaving.
+
+I was previously doing this in multiple places - Google maps, tide and river flow data websites, weather apps, notes, and AI to help me understand all of the data. With Fishward, I want to combine all of these tools into something that makes it easier to plan trips using all of the data available and log trips to improve insights for future trips.
+
+<LoopDiagram top="Plan" bottom="Log" down={["predictions", "and insights"]} up={["actual data", "and results"]}>
+
+The goal is to improve my existing learning loop and productize it for others to be able to improve their fishing exploration. A tagline might be something like "Look backward, look forward, go Fishward."
+
+</LoopDiagram>
+
+### 2. I love building
+
+I also love building products and have been enamored by the opportunities AI coding has unlocked for me. While I knew the concepts behind map and data integrations, I didn't have the skills to code them into real products, but now I can. It has been fun and been a great way to expand my horizons on what is possible in building and iterating on products.
+
+Many of these features, while specific to fishing, also reflect patterns I have seen in [commercial applications](#patterns).
+
+## Features
+
+<FeatureCarousel client:visible slides={[
+  { text: "Users create fishing areas and can see fishing related data to help them plan trips", img: "/images/work/fishward_spot_view.png", alt: "Guadalupe River spot on a satellite map with 30 days of flow data" },
+  { text: "Bay areas have tidal data and predicted flows to assist in spot selection and timing for a trip", img: "/images/work/fishward_tide%20view.png", alt: "Lower Laguna Madre map with wind and depth layers and a measured versus predicted tide chart" },
+  { text: "Trips have live logging with an easy voice log and geotagging to help users easily log insights while on the water", img: "/images/work/fishward%20voice%20log.png", alt: "Live trip on the Llano River with spot chips and a voice log button" },
+  { text: "Trips contain structured data, notes, and weather and water data to provide insight for future trips", img: "/images/work/fishward%20tip%20log.png", alt: "Trip log listing catches by spot with the river flow chart for the trip date" },
+  { text: "AI trip planning uses data to plan for future trips", img: "/images/work/fishward%20ai%20planning.png", alt: "AI spot suggestions on the San Marcos and Comal rivers with nearby monitored waters" },
+  { text: "OCR recognizes flies and lures to easily give the trip context for the tackle used", img: "/images/work/fishward%20tackle%20ai.png", alt: "Add tackle screen where AI identifies a photographed fly as a Dedeaux Popper" },
 ]} />
 
-[See how the planner works](#plan-workflow)
+## Process and Progress
 
-## The thesis test
+I have used a fairly traditional product loop to build the application: start with a problem, do discovery on the depth of the problem, build a solution, and iterate. I started with the problem of my own river fishing trips, then expanded to bays and fishing guide applications after taking a guided trip and talking to guides about how they explore waters and log data.
 
-This page originally asked whether AI tools could produce product depth at prototype speed, which suited a four-hour demo. Fishward is now an application I use every time I plan a trip, with authentication, a proper data model, external integrations, and a working mobile UI. The question now is what a product leader learns by building and using a complete personal application with AI after the demo stage.
+For this build, I started on Lovable and then moved to the following stack:
+* Cloudflare domain
+* Railway hosted site and Postgres database
+* Claude Code for development
+* Claude Design and Mobbin for UI iteration
 
-My answer so far is that AI is most useful inside traditional software when it turns ambiguous input into structured action, combines several sources of context, or helps a user make a decision. Everything around those moments still depends on ordinary product work: data models, integrations, permissions, and reliability.
+Rather than talk through all of the iterations here, I have a major updates log below to outline some of the bigger jumps in the platform.
 
-## The problem
+<BuildLog build="fishward" />
 
-Fishing trips generate useful information about where I went and what worked in which conditions. I was tracking it across handwritten notes, Google Maps pins, manually pulled USGS stream data, and a general AI chat for pattern questions, and none of it added up to a usable history or a repeatable way to plan the next trip. Fishward records each trip with its environmental context and uses that history to plan the next one.
+## Learnings and the Future of Fishward
 
-## The core loop
+The biggest challenges came when I got insights from guides and saw the need to rethink the saltwater applications. Many guides and fly fishers do both river and bay fishing, so handling both is necessary. I have appreciate how challenging this has been to solve, as it has pushed me into challenging UX and architecture work. Some challenges I have faced when building:
 
-To remember trips, Fishward turns voice input into structured trip and catch records, and drafts persist through an interrupted session on the river. Catches link to spots and to species and tackle records, and past trips are edited through the same flow used to log a new one.
+1. How should my fishing spot data structure be flexible enough to handle a 1-mile stretch of river with a couple spots and a 10 by 15 mile area of bay with 20 spots?
+2. How do I show multiple data (tides, water levels, wind, currents) on a map and over a time period?
+3. How should the app work for people who will take 10 trips per year vs 100?
+4. How do I create an AI tool that can provide quick insights and detailed trip research, and know when to provide each?
 
-To understand a spot, Fishward connects it to a map pin and the matching USGS or NOAA stations, and shows flow, gage height, tide, and forecast data next to the spot's trip history.
+While the application is focused on fishing, many challenges are extensible to more broad user problems and solutions. Using Fishward to build gives me confidence I could quickly build solutions for other industries and product spaces.
 
-<div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-  <img src="/images/work/Fishward%20Voice%20Memo.png" alt="Voice memo feature" class="w-full rounded-xl border border-gray-100" />
-  <img src="/images/work/Fishward%20Body%20of%20Water.png" alt="Body of water integration" class="w-full rounded-xl border border-gray-100" />
-</div>
+<div id="patterns" />
 
-To plan, I start from a saved spot or describe a new trip in conversation. The app proposes options grounded in real place data and adds conditions and forecast, then generates a structured day plan and saves it as an upcoming trip.
+| Fishward pattern or challenge                                                            | Underlying product capabilities                                                 |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Users need to be able to log trips with voice memos that extract key data                | Data capture flexibility and turning unstructured data into structured data     |
+| Users may want AI to do a full plan or brief suggestion based on manual inputs           | Generating suggestions from inputs and incorporating human-in-the-loop feedback |
+| Incorporating multiple data types (water flow, tides, winds, weather) into one data view | Data hierarchies and organization in user interfaces                            |
+| Loading and interacting with large data sets like tide geo + time series data            | Data loading and prototyping using selected sample areas                        |
 
-<div id="plan-workflow" />
-
-## Inside the trip planner
-
-The planner follows a pattern that matters more than the fishing use case.
-
-{/* TODO: screenshots of the conversational and guided planning paths once available */}
-
-Both entry points follow the same flow:
-
-1. The user states intent, either by describing a trip or picking a saved spot.
-2. AI proposes candidate options, and the app checks them against real place data.
-3. The user picks from the options or refines them.
-4. The app pulls in live conditions and forecast, plus prior history for saved spots.
-5. AI assembles a time-blocked plan and saves it as a trip record.
-
-The conversational path adds a step at the front: it asks the AI for place names and resolves them through a maps API instead of trusting generated coordinates. The guided path goes straight to structured selectors because the location is already known. In both, the conversation is one part of the workflow, and maps, verified place data, environmental APIs, and the trip records do the rest.
-
-## Commercial SaaS uses the same pattern
-
-The planner's flow shows up across commercial software with different nouns.
-
-<div class="not-prose overflow-x-auto my-8 rounded-xl border border-gray-100">
-  <table class="w-full text-sm text-left border-collapse">
-    <thead>
-      <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide">
-        <th class="px-4 py-3 font-medium">Fishward pattern</th>
-        <th class="px-4 py-3 font-medium">Underlying product capability</th>
-      </tr>
-    </thead>
-    <tbody class="text-gray-700">
-      <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">User describes a trip in conversation</td>
-        <td class="px-4 py-3">Turning unstructured input into structured data</td>
-      </tr>
-      <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">AI proposes a fishing spot and the user confirms</td>
-        <td class="px-4 py-3">Generating suggestions from minimal input, with a human confirming</td>
-      </tr>
-      <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">Environmental data from several sources in one view</td>
-        <td class="px-4 py-3">Combining data from multiple sources</td>
-      </tr>
-      <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">Trip planning accepts conversation or structured inputs</td>
-        <td class="px-4 py-3">Offering forms and conversation so users pick the input that suits them</td>
-      </tr>
-      <tr class="border-t border-gray-100">
-        <td class="px-4 py-3">The AI-generated plan is saved as a trip record</td>
-        <td class="px-4 py-3">Saving AI output as structured data the product can reuse</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-Conversation fits where the problem is unclear, and structured UI fits where the domain is known. Deterministic tools verify hard facts, and external or historical data grounds the decision.
-
-## From a four-hour demo to a working product
-
-The first version of Fishward took about four hours in Lovable and showed me I could get from product direction to a working interface that quickly. Most of the work came afterward: rebuilding the data model, adding authentication and row-level security, integrating maps and environmental APIs, designing the mobile workflow, adding voice and vision features, and turning AI output into persistent product records.
-
-I still direct implementation almost entirely through AI tools, and the experiment now is whether I can use them to evolve a coherent product I rely on.
-
-## The hard parts
-
-External data needed work before the product could use it. USGS and NOAA stations don't share identifiers with each other or with the map services, and each source covers different areas and fails in different ways. Making that data useful took linking, caching, fallbacks, and plain-language interpretation on top of the API calls.
-
-AI suggestions need deterministic grounding, and the planner's geocoding step applies anywhere a generated answer has to map to a real record, such as a customer or a SKU.
-
-Mobile platform details still needed direct attention, including Safari microphone permissions, safe areas, touch targets, and outdoor readability. AI tooling pushed those problems later in the build but didn't remove them.
-
-Security is still manual work. Authentication and row-level security are conventional, as is isolating demo data, and they sometimes conflict with legitimate AI and voice workflows.
-
-Planning quality depends on saved history and current conditions, so context has to come from the data model, and better prompts can't make up for a weak one.
-
-## Results so far
-
-AI-assisted tools let me build and keep evolving an application with multiple workflows and integrations. Fishward is built for other people to use, but it's shaped by my own trips and nobody else has vetted it yet, so it says nothing about enterprise scale or about replacing a software team. Building it deep enough to test real product decisions taught me implementation patterns that carry over to commercial software.
+I plan to keep building as I find time and potentially commercialize it. I have enjoyed the build and getting to use it on the water. Trout season is coming up! Tight lines!

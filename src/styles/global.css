@@ -53,7 +53,8 @@
     @apply border-l-4 border-accent-500 pl-4 italic text-gray-600 my-6;
   }
 
-  .prose-portfolio a {
+  /* Links inside embedded components (.not-prose, e.g. the build log) keep their own styles */
+  .prose-portfolio a:not(.not-prose *) {
     @apply text-accent-600 underline underline-offset-2 decoration-accent-100 hover:text-accent-700 hover:decoration-accent-500 transition-colors;
   }
 
